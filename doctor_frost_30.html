@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOCTOR FROST 30 | Премиум ремонт холодильников в Астрахани</title>
+    <meta name="description" content="Честный ремонт холодильников на дому в Астрахани от частного мастера Рината. Срочный выезд за 45 минут, гарантия до 2 лет. Звоните: +7 (909) 372-17-17">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        retro: {
+                            graphite: '#111315',   /* Глубокий угольный фон */
+                            dark: '#1A1D20',       /* Фон карточек */
+                            terracotta: '#B83B26', /* Акцентный красный */
+                            gold: '#E5A93C',       /* Винтажная латунь/золото */
+                            teal: '#1F3F4D',       /* Ночная морская волна */
+                            ivory: '#FAF6EE',      /* Слоновая кость для текста */
+                            muted: '#A1AaaF'       /* Приглушенный текст */
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Manrope', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                        impact: ['Anton', 'sans-serif'],
+                        script: ['Caveat', 'cursive']
+                    },
+                    boxShadow: {
+                        'retro-gold': '6px 6px 0px 0px #E5A93C',
+                        'retro-terracotta': '6px 6px 0px 0px #B83B26',
+                        'retro-teal': '6px 6px 0px 0px #1F3F4D',
+                        'glass': '0 8px 32px 0 rgba(31, 63, 77, 0.37)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Винтажный шум (Film Grain) */
+        .noise-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.04;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        body {
+            background-color: #111315;
+            color: #FAF6EE;
+            overflow-x: hidden;
+        }
+
+        /* Плавное появление элементов */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Бегущая строка (Marquee) */
+        .marquee-wrapper {
+            overflow: hidden;
+            white-space: nowrap;
+            display: flex;
+            background: #E5A93C;
+            color: #111315;
+            padding: 12px 0;
+            border-top: 2px solid #B83B26;
+            border-bottom: 2px solid #B83B26;
+            transform: rotate(-1deg) scale(1.02);
+            z-index: 10;
+            position: relative;
+        }
+        .marquee-content {
+            display: flex;
+            animation: marquee 20s linear infinite;
+        }
+        .marquee-text {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            font-size: 1.25rem;
+            text-transform: uppercase;
+            padding: 0 2rem;
+            letter-spacing: 0.1em;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* Кнопки с неоновым винтажным эффектом */
+        .btn-retro {
+            transition: all 0.2s ease;
+            position: relative;
+        }
+        .btn-retro:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 6px 6px 0px 0px #E5A93C;
+        }
+        .btn-retro:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px 0px #E5A93C;
+        }
+
+        /* Свечение для акцентов */
+        .glow-text {
+            text-shadow: 0 0 20px rgba(229, 169, 60, 0.4);
+        }
+
+        /* Стилизация радио-кнопок квиза */
+        .quiz-option {
+            transition: all 0.3s ease;
+        }
+        .quiz-option.selected {
+            background-color: #B83B26;
+            border-color: #E5A93C;
+            box-shadow: 0 0 15px rgba(184, 59, 38, 0.5);
+        }
+
+        /* Кастомный скроллбар */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #111315; }
+        ::-webkit-scrollbar-thumb { background: #1F3F4D; border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: #E5A93C; }
+    </style>
+</head>
+<body class="antialiased selection:bg-retro-terracotta selection:text-white">
+
+    <div class="noise-overlay"></div>
+
+    <div class="bg-retro-teal border-b border-retro-terracotta/30 py-2 px-4 relative z-50">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between text-xs sm:text-sm font-semibold tracking-wider font-display uppercase">
+            <div class="flex items-center gap-2 text-retro-ivory">
+                <span class="relative flex h-3 w-3">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-retro-gold opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-3 w-3 bg-retro-gold"></span>
+                </span>
+                Статус мастера: <span class="text-retro-gold">Свободен для выезда по Астрахани</span>
+            </div>
+            <div class="text-retro-muted hidden sm:block">
+                Дежурство: 07:00 – 23:00 без выходных
+            </div>
+        </div>
+    </div>
+
+    <header class="sticky top-0 z-40 bg-retro-graphite/90 backdrop-blur-lg border-b border-retro-ivory/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+            
+            <a href="#" class="flex items-center gap-4 group">
+                <!-- Интеграция логотипа пользователя -->
+                <div class="relative w-16 h-16 rounded-full border-2 border-retro-gold p-0.5 overflow-hidden shadow-[0_0_15px_rgba(229,169,60,0.2)] group-hover:scale-105 transition-transform duration-300">
+                    <img src="logo.jpg" alt="Doctor Frost 30" class="w-full h-full object-cover rounded-full" onerror="this.src='https://placehold.co/100x100/1F3F4D/E5A93C?text=DF'">
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-impact text-2xl tracking-widest text-retro-ivory uppercase leading-none">DOCTOR FROST 30</span>
+                    <span class="font-script text-xl text-retro-terracotta -mt-1 glow-text">Честный сервис</span>
+                </div>
+            </a>
+
+            <div class="hidden lg:flex items-center gap-8 font-display uppercase tracking-widest text-sm text-retro-muted">
+                <a href="#about" class="hover:text-retro-gold transition-colors">О мастере</a>
+                <a href="#comparison" class="hover:text-retro-gold transition-colors">В чем обман фирм</a>
+                <a href="#calculator" class="text-retro-terracotta hover:text-retro-gold transition-colors">Рассчитать цену</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <div class="hidden sm:block text-right">
+                    <div class="text-[10px] text-retro-muted uppercase tracking-widest font-bold">Личный номер Рината</div>
+                    <a href="tel:+79093721717" class="font-impact text-xl text-retro-ivory hover:text-retro-gold transition-colors tracking-wider">
+                        +7 (909) 372-17-17
+                    </a>
+                </div>
+                <a href="tel:+79093721717" class="md:hidden flex items-center justify-center w-10 h-10 rounded-full bg-retro-terracotta text-white shadow-[0_0_15px_rgba(184,59,38,0.5)]">
+                    <i data-lucide="phone" class="w-5 h-5"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="relative pt-12 pb-24 md:pt-20 md:pb-32 px-4 overflow-hidden">
+        <!-- Декоративные элементы фона -->
+        <div class="absolute top-1/4 left-0 w-96 h-96 bg-retro-teal/20 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-retro-terracotta/10 rounded-full blur-[150px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center relative z-10 reveal">
+            
+            <div class="space-y-8 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-retro-gold/30 bg-retro-gold/10 text-retro-gold font-display uppercase tracking-widest text-xs font-semibold backdrop-blur-sm">
+                    <i data-lucide="shield-alert" class="w-4 h-4"></i>
+                    Холодильник сдался жаре?
+                </div>
+
+                <h1 class="font-impact text-5xl sm:text-6xl md:text-7xl uppercase leading-[1.05] tracking-wide text-retro-ivory">
+                    Спасу ваши <br>
+                    продукты за <span class="text-retro-terracotta">45 минут</span>
+                </h1>
+
+                <p class="text-lg text-retro-muted max-w-xl mx-auto lg:mx-0 font-medium leading-relaxed">
+                    Частный мастер <span class="text-retro-gold font-bold">Ринат</span>. Работаю сам на себя без диспетчеров-посредников. Называю <strong class="text-retro-ivory border-b border-retro-terracotta">точную цену до ремонта</strong>. Оригинальные детали с собой.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
+                    <a href="#calculator" class="btn-retro w-full sm:w-auto px-8 py-4 bg-retro-terracotta border-2 border-retro-terracotta font-display uppercase font-bold text-white tracking-widest text-lg text-center shadow-retro-gold flex items-center justify-center gap-3">
+                        <i data-lucide="calculator" class="w-5 h-5"></i>
+                        Рассчитать стоимость
+                    </a>
+                    <a href="https://wa.me/79093721717?text=Здравствуйте,%20Ринат!%20Срочно%20нужен%20ремонт%20холодильника." target="_blank" class="w-full sm:w-auto px-8 py-4 bg-transparent border-2 border-retro-gold text-retro-gold font-display uppercase font-bold tracking-widest text-lg text-center hover:bg-retro-gold/10 transition-colors flex items-center justify-center gap-3">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        Написать в WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <!-- Композиция справа: Рейтинг и триггеры -->
+            <div class="relative lg:h-[500px] flex items-center justify-center">
+                <div class="absolute inset-0 bg-gradient-to-tr from-retro-teal/30 to-transparent border border-retro-teal/50 rounded-2xl transform rotate-3"></div>
+                
+                <div class="relative bg-retro-dark border-2 border-retro-ivory/10 p-8 rounded-2xl shadow-glass w-full max-w-md space-y-6 transform -rotate-2 hover:rotate-0 transition-transform duration-500">
+                    
+                    <div class="flex items-center gap-4 border-b border-retro-ivory/10 pb-6">
+                        <div class="w-16 h-16 bg-retro-gold/20 rounded-full flex items-center justify-center border border-retro-gold/50">
+                            <i data-lucide="award" class="w-8 h-8 text-retro-gold"></i>
+                        </div>
+                        <div>
+                            <div class="font-display text-2xl uppercase tracking-wider text-retro-ivory">Высший класс</div>
+                            <div class="flex text-retro-gold mt-1">
+                                ★★★★★ <span class="text-retro-muted ml-2 font-sans text-sm">3800+ ремонтов</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <ul class="space-y-4 font-medium text-retro-ivory">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-square" class="w-5 h-5 text-retro-terracotta mt-0.5 shrink-0"></i>
+                            <span><strong>Выезд во все районы:</strong> Кировский, Советский, Ленинский, Трусово, Бабаевского.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-square" class="w-5 h-5 text-retro-terracotta mt-0.5 shrink-0"></i>
+                            <span><strong>Бесплатная диагностика</strong> при согласии на ремонт. Никаких скрытых платежей.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-square" class="w-5 h-5 text-retro-terracotta mt-0.5 shrink-0"></i>
+                            <span>Официальный <strong>гарантийный талон</strong> с печатью сроком до 24 месяцев.</span>
+                        </li>
+                    </ul>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="marquee-wrapper reveal">
+        <div class="marquee-content">
+            <!-- Дублируем контент для бесконечного эффекта -->
+            <span class="marquee-text">★ DOCTOR FROST 30 ★</span>
+            <span class="marquee-text">ЧЕСТНЫЙ СЕРВИС</span>
+            <span class="marquee-text">★ АСТРАХАНЬ ★</span>
+            <span class="marquee-text">РАБОТАЮ НА СЕБЯ БЕЗ НАЦЕНОК</span>
+            <span class="marquee-text">★ ГАРАНТИЯ ДО 2 ЛЕТ ★</span>
+            <span class="marquee-text">ОРИГИНАЛЬНЫЕ ЗАПЧАСТИ</span>
+            
+            <span class="marquee-text">★ DOCTOR FROST 30 ★</span>
+            <span class="marquee-text">ЧЕСТНЫЙ СЕРВИС</span>
+            <span class="marquee-text">★ АСТРАХАНЬ ★</span>
+            <span class="marquee-text">РАБОТАЮ НА СЕБЯ БЕЗ НАЦЕНОК</span>
+            <span class="marquee-text">★ ГАРАНТИЯ ДО 2 ЛЕТ ★</span>
+            <span class="marquee-text">ОРИГИНАЛЬНЫЕ ЗАПЧАСТИ</span>
+        </div>
+    </div>
+
+    <section id="comparison" class="py-24 px-4 bg-retro-graphite">
+        <div class="max-w-7xl mx-auto reveal">
+            <div class="text-center mb-16 space-y-4">
+                <span class="font-script text-3xl text-retro-terracotta glow-text">Горькая правда рынка</span>
+                <h2 class="font-impact text-4xl sm:text-5xl uppercase tracking-wide text-retro-ivory">
+                    Агентства-посредники <span class="text-retro-gold">VS</span> Мастер Ринат
+                </h2>
+                <p class="text-retro-muted max-w-2xl mx-auto">90% сайтов в поиске — это колл-центры, продающие заявки студентам. Посмотрите, за что вы переплачиваете.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 relative">
+                <!-- Декоративный разделитель VS -->
+                <div class="hidden md:flex absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 bg-retro-graphite border-2 border-retro-ivory/20 rounded-full items-center justify-center font-impact text-2xl text-retro-ivory z-10">VS</div>
+
+                <!-- Карточка обмана -->
+                <div class="bg-retro-dark border border-retro-terracotta/30 p-8 rounded-2xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-retro-terracotta/10 rounded-bl-full pointer-events-none"></div>
+                    <div class="font-display text-2xl uppercase tracking-widest text-retro-terracotta mb-6 flex items-center gap-3">
+                        <i data-lucide="x-octagon" class="w-6 h-6"></i> Фирмы-агрегаторы
+                    </div>
+                    <ul class="space-y-6">
+                        <li class="flex gap-4">
+                            <span class="font-impact text-2xl text-retro-terracotta/50">01</span>
+                            <div>
+                                <h4 class="font-bold text-retro-ivory text-lg">Замануха низкой ценой</h4>
+                                <p class="text-retro-muted text-sm mt-1">По телефону говорят «от 500 рублей», а разобрав холодильник, выкатывают счет на 15 000 ₽.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4">
+                            <span class="font-impact text-2xl text-retro-terracotta/50">02</span>
+                            <div>
+                                <h4 class="font-bold text-retro-ivory text-lg">Приезжают когда хотят</h4>
+                                <p class="text-retro-muted text-sm mt-1">Обещают мастера через час, а по факту вы ждете до вечера, пока продукты тают.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4">
+                            <span class="font-impact text-2xl text-retro-terracotta/50">03</span>
+                            <div>
+                                <h4 class="font-bold text-retro-ivory text-lg">Фейковая гарантия</h4>
+                                <p class="text-retro-muted text-sm mt-1">Дают бумажку без печати. При повторной поломке номер блокируется или «мастер уволился».</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Карточка Рината -->
+                <div class="bg-retro-teal/20 border-2 border-retro-teal p-8 rounded-2xl relative overflow-hidden shadow-retro-teal">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-retro-teal/30 rounded-bl-full pointer-events-none"></div>
+                    <div class="font-display text-2xl uppercase tracking-widest text-retro-gold mb-6 flex items-center gap-3">
+                        <i data-lucide="check-circle-2" class="w-6 h-6"></i> Doctor Frost 30
+                    </div>
+                    <ul class="space-y-6">
+                        <li class="flex gap-4">
+                            <span class="font-impact text-2xl text-retro-gold/50">01</span>
+                            <div>
+                                <h4 class="font-bold text-retro-ivory text-lg">Честная цена ДО работ</h4>
+                                <p class="text-retro-muted text-sm mt-1">После бесплатной диагностики называю точную сумму. Если не согласны — собираю инструмент и ухожу.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4">
+                            <span class="font-impact text-2xl text-retro-gold/50">02</span>
+                            <div>
+                                <h4 class="font-bold text-retro-ivory text-lg">Пунктуальность и срочность</h4>
+                                <p class="text-retro-muted text-sm mt-1">Я местный. Знаю Астрахань. Приезжаю за 45 минут, чтобы спасти вашу морозилку от разморозки.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4">
+                            <span class="font-impact text-2xl text-retro-gold/50">03</span>
+                            <div>
+                                <h4 class="font-bold text-retro-ivory text-lg">Личная ответственность</h4>
+                                <p class="text-retro-muted text-sm mt-1">Выписываю официальный бланк с гарантией до 2 лет. Я дорожу своим именем в городе.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="calculator" class="py-24 px-4 relative">
+        <div class="absolute inset-0 bg-[#16191c] transform skew-y-[-2deg] z-0"></div>
+        
+        <div class="max-w-4xl mx-auto relative z-10 reveal">
+            <div class="text-center mb-12 space-y-4">
+                <span class="font-script text-3xl text-retro-terracotta glow-text">Диагностический пульт</span>
+                <h2 class="font-impact text-4xl sm:text-5xl uppercase tracking-wide text-retro-ivory">
+                    Рассчитайте цену в 3 клика
+                </h2>
+                <p class="text-retro-muted">Ответьте на вопросы, и система сгенерирует готовое сообщение для отправки мне в мессенджер.</p>
+            </div>
+
+            <div class="bg-retro-dark border-4 border-retro-ivory/10 p-6 md:p-10 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+                
+                <!-- Прогресс-бар -->
+                <div class="flex justify-between mb-8 relative">
+                    <div class="absolute top-1/2 left-0 w-full h-1 bg-retro-graphite -translate-y-1/2 z-0 rounded-full"></div>
+                    <div id="quiz-progress" class="absolute top-1/2 left-0 w-1/3 h-1 bg-retro-gold -translate-y-1/2 z-0 rounded-full transition-all duration-500"></div>
+                    
+                    <div class="w-8 h-8 rounded-full bg-retro-gold text-retro-graphite font-bold flex items-center justify-center relative z-10 border-4 border-retro-dark quiz-step-indicator active">1</div>
+                    <div class="w-8 h-8 rounded-full bg-retro-graphite text-retro-muted font-bold flex items-center justify-center relative z-10 border-4 border-retro-dark quiz-step-indicator">2</div>
+                    <div class="w-8 h-8 rounded-full bg-retro-graphite text-retro-muted font-bold flex items-center justify-center relative z-10 border-4 border-retro-dark quiz-step-indicator">3</div>
+                </div>
+
+                <!-- Шаг 1: Поломка -->
+                <div id="step-1" class="quiz-step">
+                    <h3 class="font-display text-2xl uppercase tracking-wide text-retro-ivory mb-6 text-center">Что случилось с техникой?</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <button class="quiz-option p-4 rounded-xl border-2 border-retro-ivory/10 bg-retro-graphite text-left hover:border-retro-gold flex items-center justify-between group" data-value="Не холодит / не морозит">
+                            <span class="font-bold text-retro-ivory group-hover:text-retro-gold transition-colors">Не холодит / теплая камера</span>
+                            <i data-lucide="thermometer-sun" class="w-5 h-5 text-retro-muted"></i>
+                        </button>
+                        <button class="quiz-option p-4 rounded-xl border-2 border-retro-ivory/10 bg-retro-graphite text-left hover:border-retro-gold flex items-center justify-between group" data-value="Течет вода">
+                            <span class="font-bold text-retro-ivory group-hover:text-retro-gold transition-colors">Течет вода снизу / внутри</span>
+                            <i data-lucide="droplets" class="w-5 h-5 text-retro-muted"></i>
+                        </button>
+                        <button class="quiz-option p-4 rounded-xl border-2 border-retro-ivory/10 bg-retro-graphite text-left hover:border-retro-gold flex items-center justify-between group" data-value="Шумит / Щелкает">
+                            <span class="font-bold text-retro-ivory group-hover:text-retro-gold transition-colors">Громко шумит или щелкает</span>
+                            <i data-lucide="volume-2" class="w-5 h-5 text-retro-muted"></i>
+                        </button>
+                        <button class="quiz-option p-4 rounded-xl border-2 border-retro-ivory/10 bg-retro-graphite text-left hover:border-retro-gold flex items-center justify-between group" data-value="Намораживает лед (шуба)">
+                            <span class="font-bold text-retro-ivory group-hover:text-retro-gold transition-colors">Намораживает ледяную шубу</span>
+                            <i data-lucide="snowflake" class="w-5 h-5 text-retro-muted"></i>
+                        </button>
+                        <button class="quiz-option p-4 rounded-xl border-2 border-retro-ivory/10 bg-retro-graphite text-left hover:border-retro-gold flex items-center justify-between group" data-value="Вообще не включается">
+                            <span class="font-bold text-retro-ivory group-hover:text-retro-gold transition-colors">Вообще не включается</span>
+                            <i data-lucide="power-off" class="w-5 h-5 text-retro-muted"></i>
+                        </button>
+                        <button class="quiz-option p-4 rounded-xl border-2 border-retro-ivory/10 bg-retro-graphite text-left hover:border-retro-gold flex items-center justify-between group" data-value="Пищит / выдает ошибку">
+                            <span class="font-bold text-retro-ivory group-hover:text-retro-gold transition-colors">Пищит или код ошибки</span>
+                            <i data-lucide="alert-triangle" class="w-5 h-5 text-retro-muted"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Шаг 2: Марка -->
+                <div id="step-2" class="quiz-step hidden">
+                    <h3 class="font-display text-2xl uppercase tracking-wide text-retro-ivory mb-6 text-center">Какой марки холодильник?</h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                        <button class="quiz-option p-4 rounded-xl border-2 border-retro-ivory/10 bg-retro-graphite font-bold text-retro-ivory hover:border-retro-gold text-center" data-value="Атлант">Атлант</button>
+                        <button class="quiz-option p-4 rounded-xl border-2 border-retro-ivory/10 bg-retro-graphite font-bold text-retro-ivory hover:border-retro-gold text-center" data-value="Indesit / Ariston">Indesit / Ariston</button>
+                        <button class="quiz-option p-4 rounded-xl border-2 border-retro-ivory/10 bg-retro-graphite font-bold text-retro-ivory hover:border-retro-gold text-center" data-value="Samsung">Samsung</button>
+                        <button class="quiz-option p-4 rounded-xl border-2 border-retro-ivory/10 bg-retro-graphite font-bold text-retro-ivory hover:border-retro-gold text-center" data-value="LG">LG</button>
+                        <button class="quiz-option p-4 rounded-xl border-2 border-retro-ivory/10 bg-retro-graphite font-bold text-retro-ivory hover:border-retro-gold text-center" data-value="Bosch">Bosch</button>
+                        <button class="quiz-option p-4 rounded-xl border-2 border-retro-ivory/10 bg-retro-graphite font-bold text-retro-ivory hover:border-retro-gold text-center" data-value="Beko">Beko</button>
+                        <button class="quiz-option p-4 rounded-xl border-2 border-retro-ivory/10 bg-retro-graphite font-bold text-retro-ivory hover:border-retro-gold text-center" data-value="Liebherr">Liebherr</button>
+                        <button class="quiz-option p-4 rounded-xl border-2 border-retro-ivory/10 bg-retro-graphite font-bold text-retro-ivory hover:border-retro-gold text-center col-span-2 sm:col-span-1" data-value="Другая марка">Другая марка</button>
+                    </div>
+                </div>
+
+                <!-- Шаг 3: Район -->
+                <div id="step-3" class="quiz-step hidden">
+                    <h3 class="font-display text-2xl uppercase tracking-wide text-retro-ivory mb-6 text-center">Куда нужно приехать?</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button class="quiz-option p-4 rounded-xl border-2 border-retro-ivory/10 bg-retro-graphite font-bold text-retro-ivory hover:border-retro-gold text-left flex justify-between" data-value="Кировский район">Кировский (Центр) <i data-lucide="map-pin" class="w-4 h-4 text-retro-muted"></i></button>
+                        <button class="quiz-option p-4 rounded-xl border-2 border-retro-ivory/10 bg-retro-graphite font-bold text-retro-ivory hover:border-retro-gold text-left flex justify-between" data-value="Советский район">Советский (Жилгородок) <i data-lucide="map-pin" class="w-4 h-4 text-retro-muted"></i></button>
+                        <button class="quiz-option p-4 rounded-xl border-2 border-retro-ivory/10 bg-retro-graphite font-bold text-retro-ivory hover:border-retro-gold text-left flex justify-between" data-value="Ленинский район">Ленинский (Бабаевского) <i data-lucide="map-pin" class="w-4 h-4 text-retro-muted"></i></button>
+                        <button class="quiz-option p-4 rounded-xl border-2 border-retro-ivory/10 bg-retro-graphite font-bold text-retro-ivory hover:border-retro-gold text-left flex justify-between" data-value="Трусовский район">Трусово (Военный гор.) <i data-lucide="map-pin" class="w-4 h-4 text-retro-muted"></i></button>
+                        <button class="quiz-option p-4 rounded-xl border-2 border-retro-ivory/10 bg-retro-graphite font-bold text-retro-ivory hover:border-retro-gold text-left flex justify-between sm:col-span-2" data-value="Пригород Астрахани">Пригород (Нариманов, Камызяк и др.) <i data-lucide="map-pin" class="w-4 h-4 text-retro-muted"></i></button>
+                    </div>
+                </div>
+
+                <!-- Результат -->
+                <div id="step-result" class="quiz-step hidden text-center space-y-6">
+                    <div class="inline-block p-4 rounded-full bg-retro-teal/20 border-2 border-retro-teal mb-2">
+                        <i data-lucide="check-circle-2" class="w-12 h-12 text-retro-gold"></i>
+                    </div>
+                    <h3 class="font-impact text-3xl uppercase tracking-wide text-retro-ivory">Диагностика завершена</h3>
+                    
+                    <div class="bg-retro-graphite border border-retro-ivory/10 p-6 rounded-xl inline-block text-left w-full sm:w-auto">
+                        <p class="text-retro-muted text-sm uppercase tracking-widest mb-1">Примерная стоимость:</p>
+                        <div class="font-impact text-4xl text-retro-terracotta mb-4">от 1 500 ₽*</div>
+                        <ul class="text-sm text-retro-ivory space-y-2">
+                            <li><strong class="text-retro-gold">Проблема:</strong> <span id="res-problem"></span></li>
+                            <li><strong class="text-retro-gold">Марка:</strong> <span id="res-brand"></span></li>
+                            <li><strong class="text-retro-gold">Район:</strong> <span id="res-district"></span></li>
+                        </ul>
+                        <p class="text-[10px] text-retro-muted mt-4">* Точная цена определяется после осмотра. Выезд бесплатный при ремонте.</p>
+                    </div>
+
+                    <h4 class="font-display text-lg uppercase tracking-widest text-retro-ivory pt-4">Отправьте данные мастеру в 1 клик:</h4>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                        <a id="link-wa" href="#" target="_blank" class="flex items-center justify-center gap-2 px-4 py-4 rounded-xl bg-[#25D366] text-white font-bold tracking-wide hover:bg-[#1EBE59] transition-colors">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i> WhatsApp
+                        </a>
+                        <a id="link-tg" href="#" target="_blank" class="flex items-center justify-center gap-2 px-4 py-4 rounded-xl bg-[#229ED9] text-white font-bold tracking-wide hover:bg-[#1C88BA] transition-colors">
+                            <i data-lucide="send" class="w-5 h-5"></i> Telegram
+                        </a>
+                        <a id="link-max" href="#" target="_blank" class="flex items-center justify-center gap-2 px-4 py-4 rounded-xl bg-[#8E24AA] text-white font-bold tracking-wide hover:bg-[#7B1FA2] transition-colors">
+                            <i data-lucide="messages-square" class="w-5 h-5"></i> Max
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-24 px-4 bg-retro-graphite border-y border-retro-ivory/5">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 items-center reveal">
+            
+            <div class="lg:col-span-5 flex justify-center">
+                <!-- Большой логотип/бейдж как визитная карточка -->
+                <div class="relative w-72 h-72 rounded-full border-4 border-retro-gold p-2 bg-retro-dark shadow-[0_0_40px_rgba(229,169,60,0.15)] group">
+                    <div class="absolute inset-0 border-2 border-dashed border-retro-gold/50 rounded-full animate-[spin_60s_linear_infinite]"></div>
+                    <img src="logo.jpg" alt="Мастер Ринат - Doctor Frost" class="w-full h-full object-cover rounded-full filter grayscale-[20%] sepia-[30%] contrast-125" onerror="this.src='https://placehold.co/400x400/1F3F4D/E5A93C?text=Мастер+Ринат'">
+                    <div class="absolute -bottom-6 -right-6 w-24 h-24 bg-retro-terracotta rounded-full flex items-center justify-center border-4 border-retro-graphite shadow-lg font-impact text-3xl text-white transform rotate-12">
+                        11<br><span class="text-sm font-sans tracking-normal -mt-2 block">ЛЕТ</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-6">
+                <div class="font-script text-3xl text-retro-terracotta glow-text">Делаю как для себя</div>
+                <h2 class="font-impact text-4xl sm:text-5xl uppercase tracking-wide text-retro-ivory">
+                    Я Ринат. И я отвечаю за свою работу лично.
+                </h2>
+                <div class="space-y-4 text-retro-muted text-lg leading-relaxed font-medium">
+                    <p>
+                        Астрахань — город маленький. Здесь репутация решает всё. Если сделать плохо — завтра к тебе никто не обратится. Поэтому моя главная реклама — это сарафанное радио и рекомендации соседей.
+                    </p>
+                    <p>
+                        Я не диспетчерская служба, которая берет 50% комиссии и присылает случайного человека с улицы. <strong class="text-retro-ivory border-b border-retro-gold">Вы звоните мне — я беру трубку. Я приезжаю к вам. И я даю свою личную гарантию.</strong>
+                    </p>
+                </div>
+
+                <div class="pt-6 grid sm:grid-cols-2 gap-6">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-lg bg-retro-teal/30 border border-retro-teal flex items-center justify-center shrink-0">
+                            <i data-lucide="wrench" class="w-6 h-6 text-retro-gold"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-retro-ivory uppercase tracking-widest font-display text-sm">Лаборатория в багажнике</h4>
+                            <p class="text-sm text-retro-muted mt-1">Горелка, вакуумник, весы для фреона — всё профессиональное оборудование всегда со мной.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-lg bg-retro-terracotta/20 border border-retro-terracotta/50 flex items-center justify-center shrink-0">
+                            <i data-lucide="shield-check" class="w-6 h-6 text-retro-terracotta"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-retro-ivory uppercase tracking-widest font-display text-sm">Гарантийный талон</h4>
+                            <p class="text-sm text-retro-muted mt-1">Оставляю официальный бланк. Если что-то пойдет не так — приезжаю и переделываю бесплатно.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-[#0a0b0d] py-12 px-4 border-t-4 border-retro-gold text-center relative z-20">
+        <div class="max-w-4xl mx-auto space-y-6">
+            <h2 class="font-impact text-3xl uppercase tracking-wide text-retro-ivory">
+                Холодильник греется? Звоните сейчас!
+            </h2>
+            <p class="text-retro-muted">Бесплатная консультация по телефону. Подскажу, стоит ли ремонтировать или дешевле купить новый.</p>
+            
+            <div class="py-4">
+                <a href="tel:+79093721717" class="inline-flex items-center gap-4 text-4xl sm:text-5xl font-impact text-retro-terracotta hover:text-retro-gold transition-colors glow-text">
+                    +7 (909) 372-17-17
+                </a>
+            </div>
+
+            <div class="flex items-center justify-center gap-4 text-retro-muted/50 text-sm font-display uppercase tracking-widest">
+                <span>Астрахань</span> • <span>Doctor Frost 30</span> • <span>© 2026</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Плавающая панель связи для мобилок -->
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
+        <!-- Меню свернутое по умолчанию -->
+        <div id="fab-menu" class="hidden flex-col gap-3 mb-2 scale-95 opacity-0 transition-all duration-300 origin-bottom-right">
+            <a href="https://wa.me/79093721717?text=Здравствуйте,%20Ринат!%20Срочно%20нужен%20ремонт%20холодильника." target="_blank" class="flex items-center gap-3 bg-[#25D366] text-white px-4 py-3 rounded-full font-bold shadow-lg hover:bg-[#1EBE59]">
+                <span class="text-sm uppercase tracking-wider">WhatsApp</span>
+                <i data-lucide="message-circle" class="w-5 h-5"></i>
+            </a>
+            <a href="tel:+79093721717" class="flex items-center gap-3 bg-retro-terracotta text-white px-4 py-3 rounded-full font-bold shadow-lg hover:bg-retro-dark-red">
+                <span class="text-sm uppercase tracking-wider">Позвонить</span>
+                <i data-lucide="phone" class="w-5 h-5"></i>
+            </a>
+        </div>
+        
+        <!-- Главная кнопка FAB -->
+        <button id="fab-btn" class="w-16 h-16 rounded-full bg-retro-gold text-retro-graphite flex items-center justify-center shadow-[0_0_25px_rgba(229,169,60,0.4)] hover:scale-110 transition-transform duration-300">
+            <i data-lucide="message-square-plus" class="w-7 h-7"></i>
+        </button>
+    </div>
+
+    <script>
+        // Инициализация иконок
+        lucide.createIcons();
+
+        // Анимации при скролле (Intersection Observer)
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Логика Квиза-терминала
+        const quizData = { problem: '', brand: '', district: '' };
+        
+        function setupQuizStep(stepNum, key) {
+            const step = document.getElementById(`step-${stepNum}`);
+            const buttons = step.querySelectorAll('.quiz-option');
+            
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Визуал выбора
+                    buttons.forEach(b => b.classList.remove('selected', 'border-retro-gold'));
+                    btn.classList.add('selected', 'border-retro-gold');
+                    
+                    // Сохранение данных
+                    quizData[key] = btn.getAttribute('data-value');
+                    
+                    // Переход к следующему шагу
+                    setTimeout(() => {
+                        step.classList.add('hidden');
+                        if (stepNum < 3) {
+                            document.getElementById(`step-${stepNum + 1}`).classList.remove('hidden');
+                            updateProgress(stepNum + 1);
+                        } else {
+                            showResult();
+                        }
+                    }, 400);
+                });
+            });
+        }
+
+        function updateProgress(step) {
+            const bar = document.getElementById('quiz-progress');
+            bar.style.width = step === 1 ? '33%' : step === 2 ? '66%' : '100%';
+            
+            const indicators = document.querySelectorAll('.quiz-step-indicator');
+            indicators.forEach((ind, idx) => {
+                if (idx < step) {
+                    ind.classList.replace('bg-retro-graphite', 'bg-retro-gold');
+                    ind.classList.replace('text-retro-muted', 'text-retro-graphite');
+                }
+            });
+        }
+
+        function showResult() {
+            document.getElementById('step-result').classList.remove('hidden');
+            updateProgress(3);
+            
+            document.getElementById('res-problem').textContent = quizData.problem;
+            document.getElementById('res-brand').textContent = quizData.brand;
+            document.getElementById('res-district').textContent = quizData.district;
+
+            // Формирование ссылок мессенджеров
+            const msg = `Здравствуйте, Ринат! Оставляю заявку с сайта DoctorFrost30.%0A%0A🔧 Поломка: ${encodeURIComponent(quizData.problem)}%0A❄️ Марка: ${encodeURIComponent(quizData.brand)}%0A📍 Район: ${encodeURIComponent(quizData.district)}%0A%0AСориентируйте по стоимости ремонта и времени выезда?`;
+            
+            document.getElementById('link-wa').href = `https://wa.me/79093721717?text=${msg}`;
+            document.getElementById('link-tg').href = `https://t.me/+79093721717?text=${msg}`;
+            document.getElementById('link-max').href = `https://max.ru/chat/doctorfrost30?text=${msg}`; // Замените на реальную ссылку Max если есть
+        }
+
+        // Инициализация шагов
+        setupQuizStep(1, 'problem');
+        setupQuizStep(2, 'brand');
+        setupQuizStep(3, 'district');
+
+        // Плавающая кнопка (FAB)
+        const fabBtn = document.getElementById('fab-btn');
+        const fabMenu = document.getElementById('fab-menu');
+        let fabOpen = false;
+
+        fabBtn.addEventListener('click', () => {
+            fabOpen = !fabOpen;
+            if (fabOpen) {
+                fabMenu.classList.remove('hidden');
+                setTimeout(() => {
+                    fabMenu.classList.remove('scale-95', 'opacity-0');
+                    fabMenu.classList.add('scale-100', 'opacity-100');
+                }, 10);
+                fabBtn.innerHTML = '<i data-lucide="x" class="w-7 h-7"></i>';
+            } else {
+                fabMenu.classList.remove('scale-100', 'opacity-100');
+                fabMenu.classList.add('scale-95', 'opacity-0');
+                setTimeout(() => {
+                    fabMenu.classList.add('hidden');
+                }, 300);
+                fabBtn.innerHTML = '<i data-lucide="message-square-plus" class="w-7 h-7"></i>';
+            }
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
