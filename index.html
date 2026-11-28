@@ -1,532 +1,1102 @@
 <!DOCTYPE html>
-<html lang="ru" class="scroll-smooth">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DOCTOR FROST 30 | Премиум ремонт холодильников в Астрахани</title>
-    <meta name="description" content="Честный ремонт холодильников на дому в Астрахани от частного мастера Рината. Срочный выезд за 45 минут, гарантия до 2 лет. Звоните: +7 (909) 372-17-17">
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <title>DOCTOR FROST 30 — Честный ремонт холодильников в Астрахани | Мастер Ринат</title>
+    <meta name="description" content="Частный мастер по ремонту холодильников в Астрахани — Ринат. Работаю один, без посредников и наценок. Выезд от 45 минут по всем районам. Гарантия до 2 лет.">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        retro: {
-                            graphite: '#111315',   /* Глубокий угольный фон */
-                            dark: '#1A1D20',       /* Фон карточек */
-                            terracotta: '#B83B26', /* Акцентный красный */
-                            gold: '#E5A93C',       /* Винтажная латунь/золото */
-                            teal: '#1F3F4D',       /* Ночная морская волна */
-                            ivory: '#FAF6EE',      /* Слоновая кость для текста */
-                            muted: '#A1AaaF'       /* Приглушенный текст */
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Manrope', 'sans-serif'],
-                        display: ['Oswald', 'sans-serif'],
-                        impact: ['Anton', 'sans-serif'],
-                        script: ['Caveat', 'cursive']
-                    },
-                    boxShadow: {
-                        'retro-gold': '6px 6px 0px 0px #E5A93C',
-                        'retro-terracotta': '6px 6px 0px 0px #B83B26',
-                        'retro-teal': '6px 6px 0px 0px #1F3F4D',
-                        'glass': '0 8px 32px 0 rgba(31, 63, 77, 0.37)'
-                    }
-                }
-            }
-        }
-    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Montserrat:wght@400;500;600;700;800&family=Russo+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <style>
-        /* Винтажный шум (Film Grain) */
-        .noise-overlay {
+        :root {
+            --bg-dark: #141618;
+            --bg-surface: #1D2125;
+            --cream: #F4EFE4;
+            --cream-dark: #E7DEC8;
+            --red: #C8432A;
+            --red-dark: #942B18;
+            --teal: #1D5B66;
+            --teal-dark: #133E46;
+            --gold: #DDA148;
+            --ink: #17191B;
+            --muted: #5A5F66;
+            --success: #1B7A4B;
+            --font-display: 'Russo One', sans-serif;
+            --font-script: 'Lobster', cursive;
+            --font-body: 'Montserrat', sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--cream);
+            color: var(--ink);
+            line-height: 1.55;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Винтажная зернистость бумаги/плёнки */
+        body::before {
+            content: "";
             position: fixed;
-            top: 0; left: 0; width: 100vw; height: 100vh;
+            inset: 0;
             pointer-events: none;
             z-index: 9999;
             opacity: 0.04;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
         }
 
-        body {
-            background-color: #111315;
-            color: #FAF6EE;
-            overflow-x: hidden;
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 20px;
         }
 
-        /* Плавное появление элементов */
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
+        /* ================= ШАПКА ================= */
+        header {
+            background: rgba(20, 22, 24, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 4px solid var(--red);
+            position: sticky;
+            top: 0;
+            z-index: 500;
+            padding: 12px 0;
         }
 
-        /* Бегущая строка (Marquee) */
-        .marquee-wrapper {
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+        }
+
+        .brand-logo {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            object-fit: cover;
+            box-shadow: 0 0 0 3px var(--bg-dark), 0 0 15px rgba(221, 161, 72, 0.35);
+            transition: transform 0.3s ease;
+        }
+
+        .brand:hover .brand-logo { transform: rotate(-6deg) scale(1.05); }
+
+        .brand-title {
+            font-family: var(--font-display);
+            color: #fff;
+            font-size: 1.25rem;
+            letter-spacing: 1px;
+            line-height: 1.1;
+        }
+
+        .brand-sub {
+            font-family: var(--font-script);
+            color: var(--gold);
+            font-size: 1.1rem;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #D7D2C8;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: var(--gold); }
+
+        .header-phone {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--red);
+            color: #fff;
+            text-decoration: none;
+            font-family: var(--font-display);
+            font-size: 0.95rem;
+            padding: 11px 18px;
+            border-radius: 6px;
+            border: 2px solid #fff;
+            box-shadow: 4px 4px 0 var(--gold);
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        .header-phone:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--gold);
+        }
+
+        /* ================= БЕГУЩАЯ СТРОКА ================= */
+        .marquee-wrap {
+            background: var(--gold);
+            color: var(--ink);
+            border-bottom: 3px solid var(--ink);
             overflow: hidden;
             white-space: nowrap;
-            display: flex;
-            background: #E5A93C;
-            color: #111315;
-            padding: 12px 0;
-            border-top: 2px solid #B83B26;
-            border-bottom: 2px solid #B83B26;
-            transform: rotate(-1deg) scale(1.02);
-            z-index: 10;
-            position: relative;
-        }
-        .marquee-content {
-            display: flex;
-            animation: marquee 20s linear infinite;
-        }
-        .marquee-text {
-            font-family: 'Oswald', sans-serif;
-            font-weight: 700;
-            font-size: 1.25rem;
+            padding: 9px 0;
+            font-family: var(--font-display);
+            font-size: 0.85rem;
+            letter-spacing: 1.2px;
             text-transform: uppercase;
-            padding: 0 2rem;
-            letter-spacing: 0.1em;
         }
+
+        .marquee-track {
+            display: inline-block;
+            animation: marquee 28s linear infinite;
+        }
+
+        .marquee-track span { margin: 0 24px; }
+        .marquee-track i { color: var(--red-dark); margin-right: 8px; }
+
         @keyframes marquee {
             0% { transform: translateX(0); }
-            100% { transform: translateX(-100%); }
+            100% { transform: translateX(-50%); }
         }
 
-        /* Кнопки с неоновым винтажным эффектом */
-        .btn-retro {
-            transition: all 0.2s ease;
+        /* ================= HERO ================= */
+        .hero {
+            background: var(--bg-dark);
+            color: var(--cream);
+            padding: 64px 0 72px;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 6px solid var(--ink);
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            right: -120px;
+            top: -120px;
+            width: 560px;
+            height: 560px;
+            background: radial-gradient(circle, rgba(200, 67, 42, 0.28) 0%, rgba(29, 91, 102, 0.12) 45%, transparent 72%);
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 0.85fr;
+            gap: 44px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .live-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(29, 91, 102, 0.35);
+            border: 1.5px solid var(--gold);
+            color: var(--gold);
+            padding: 7px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+        .pulse-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #3EE07A;
+            box-shadow: 0 0 0 0 rgba(62, 224, 122, 0.7);
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(62, 224, 122, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(62, 224, 122, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(62, 224, 122, 0); }
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4.2vw, 3.35rem);
+            line-height: 1.12;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 .accent {
+            color: var(--red);
+            text-shadow: 3px 3px 0 rgba(255,255,255,0.08);
+        }
+
+        .hero h1 .script-line {
+            font-family: var(--font-script);
+            text-transform: none;
+            color: var(--gold);
+            font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+            display: block;
+            margin-top: 6px;
+            font-weight: 400;
+        }
+
+        .hero-desc {
+            font-size: 1.08rem;
+            color: #D5CFC4;
+            max-width: 600px;
+            margin-bottom: 28px;
+        }
+
+        .hero-desc strong { color: #fff; }
+
+        /* Кнопки */
+        .cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 24px;
+            font-family: var(--font-display);
+            font-size: 0.96rem;
+            text-decoration: none;
+            border-radius: 8px;
+            border: 2.5px solid var(--ink);
+            box-shadow: 5px 5px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.15s, opacity 0.2s;
+            letter-spacing: 0.4px;
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translate(-2px, -2px);
+            box-shadow: 7px 7px 0 var(--ink);
+        }
+
+        .btn:active:not(:disabled) {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        .btn:disabled {
+            opacity: 0.65;
+            cursor: wait;
+        }
+
+        .btn-red { background: var(--red); color: #fff; border-color: #fff; box-shadow: 5px 5px 0 var(--gold); }
+        .btn-red:hover:not(:disabled) { box-shadow: 7px 7px 0 var(--gold); }
+
+        .btn-red-solid { background: var(--red); color: #fff; border-color: var(--ink); box-shadow: 5px 5px 0 var(--ink); }
+        .btn-outline { background: transparent; color: var(--cream); border-color: var(--gold); box-shadow: 4px 4px 0 var(--gold); }
+
+        .btn-sm { padding: 11px 16px; font-size: 0.88rem; }
+        .btn-max { background: #4B4BFF; color: #fff; }
+        .btn-tg { background: #229ED9; color: #fff; }
+        .btn-wa { background: #25D366; color: #0B2614; }
+
+        .hero-metrics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+            padding-top: 22px;
+            margin-top: 10px;
+            border-top: 1px dashed rgba(244, 239, 228, 0.25);
+        }
+
+        .metric-item strong {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 1.55rem;
+            color: var(--gold);
+        }
+
+        .metric-item span {
+            font-size: 0.85rem;
+            color: #B9B2A6;
+        }
+
+        /* Правая карточка с шевроном */
+        .hero-badge-card {
+            background: var(--cream);
+            color: var(--ink);
+            border: 4px solid var(--gold);
+            border-radius: 16px;
+            padding: 28px 24px;
+            text-align: center;
+            box-shadow: 10px 10px 0 var(--red);
             position: relative;
         }
-        .btn-retro:hover {
-            transform: translate(-3px, -3px);
-            box-shadow: 6px 6px 0px 0px #E5A93C;
-        }
-        .btn-retro:active {
-            transform: translate(2px, 2px);
-            box-shadow: 1px 1px 0px 0px #E5A93C;
+
+        .stamp-ribbon {
+            position: absolute;
+            top: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--red);
+            color: #fff;
+            font-family: var(--font-display);
+            font-size: 0.78rem;
+            letter-spacing: 1px;
+            padding: 6px 16px;
+            border-radius: 4px;
+            border: 2px solid var(--ink);
+            white-space: nowrap;
+            text-transform: uppercase;
         }
 
-        /* Свечение для акцентов */
-        .glow-text {
-            text-shadow: 0 0 20px rgba(229, 169, 60, 0.4);
+        .hero-logo-big {
+            width: 210px;
+            height: 210px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--ink);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.28);
+            margin: 10px auto 18px;
+            display: block;
+            background: var(--bg-dark);
         }
 
-        /* Стилизация радио-кнопок квиза */
-        .quiz-option {
-            transition: all 0.3s ease;
-        }
-        .quiz-option.selected {
-            background-color: #B83B26;
-            border-color: #E5A93C;
-            box-shadow: 0 0 15px rgba(184, 59, 38, 0.5);
+        .hero-badge-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            margin-bottom: 4px;
         }
 
-        /* Кастомный скроллбар */
-        ::-webkit-scrollbar { width: 10px; }
-        ::-webkit-scrollbar-track { background: #111315; }
-        ::-webkit-scrollbar-thumb { background: #1F3F4D; border-radius: 5px; }
-        ::-webkit-scrollbar-thumb:hover { background: #E5A93C; }
+        .hero-badge-card .master-role {
+            font-family: var(--font-script);
+            color: var(--red);
+            font-size: 1.35rem;
+            margin-bottom: 14px;
+        }
+
+        .badge-checklist {
+            list-style: none;
+            text-align: left;
+            background: #fff;
+            border: 2px dashed var(--teal);
+            border-radius: 10px;
+            padding: 14px 16px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .badge-checklist li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .badge-checklist li:last-child { margin-bottom: 0; }
+        .badge-checklist i { color: var(--red); }
+
+        /* ================= СЕКЦИИ ================= */
+        section.block { padding: 76px 0; }
+        section.block-alt {
+            background: var(--cream-dark);
+            border-top: 3px solid var(--ink);
+            border-bottom: 3px solid var(--ink);
+        }
+
+        .section-head {
+            text-align: center;
+            max-width: 760px;
+            margin: 0 auto 46px;
+        }
+
+        .section-kicker {
+            display: inline-block;
+            background: var(--teal);
+            color: #fff;
+            font-family: var(--font-display);
+            font-size: 0.78rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 5px 14px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.65rem, 3.2vw, 2.45rem);
+            text-transform: uppercase;
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+
+        .section-sub { color: var(--muted); font-size: 1.02rem; }
+
+        /* ================= СРАВНЕНИЕ ================= */
+        .compare-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+        }
+
+        .compare-card {
+            border-radius: 14px;
+            padding: 32px 28px;
+            border: 3px solid var(--ink);
+        }
+
+        .compare-bad {
+            background: #F7ECEA;
+            box-shadow: 6px 6px 0 #8E847E;
+        }
+
+        .compare-good {
+            background: #fff;
+            box-shadow: 8px 8px 0 var(--teal);
+            position: relative;
+        }
+
+        .compare-good::after {
+            content: "ВЫБОР АСТРАХАНЦЕВ";
+            position: absolute;
+            top: -14px;
+            right: 20px;
+            background: var(--gold);
+            color: var(--ink);
+            font-family: var(--font-display);
+            font-size: 0.75rem;
+            padding: 4px 12px;
+            border: 2px solid var(--ink);
+            border-radius: 4px;
+        }
+
+        .compare-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .compare-list { list-style: none; }
+        .compare-list li {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 14px;
+            font-size: 0.96rem;
+        }
+
+        .compare-bad .compare-list i { color: #B42318; margin-top: 4px; }
+        .compare-good .compare-list i { color: #16794A; margin-top: 4px; }
+
+        /* ================= КАЛЬКУЛЯТОР + ЗАЯВКА ЧЕРЕЗ SEND.PHP ================= */
+        .terminal {
+            background: var(--bg-dark);
+            color: var(--cream);
+            border: 4px solid var(--ink);
+            border-radius: 18px;
+            padding: 40px 32px;
+            box-shadow: 10px 10px 0 var(--red);
+        }
+
+        .terminal-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-bottom: 20px;
+            margin-bottom: 26px;
+            border-bottom: 2px dashed rgba(221, 161, 72, 0.4);
+        }
+
+        .terminal-top h2 {
+            font-family: var(--font-display);
+            font-size: 1.7rem;
+            color: var(--gold);
+            text-transform: uppercase;
+        }
+
+        .step-label {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            color: #fff;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .step-num {
+            background: var(--red);
+            color: #fff;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+        }
+
+        .opts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 10px;
+            margin-bottom: 26px;
+        }
+
+        .opt-btn {
+            background: var(--bg-surface);
+            color: #E2DDD3;
+            border: 2px solid #353B42;
+            border-radius: 8px;
+            padding: 13px 15px;
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 0.92rem;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.18s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .opt-btn:hover { border-color: var(--gold); color: #fff; }
+        .opt-btn.active {
+            background: var(--red);
+            border-color: var(--gold);
+            color: #fff;
+            box-shadow: 3px 3px 0 var(--gold);
+        }
+
+        .terminal-result {
+            background: var(--cream);
+            color: var(--ink);
+            border: 3px solid var(--gold);
+            border-radius: 12px;
+            padding: 28px 24px;
+            text-align: center;
+        }
+
+        .result-cause {
+            display: inline-block;
+            background: var(--teal);
+            color: #fff;
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 5px 14px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+
+        .result-price {
+            font-family: var(--font-display);
+            font-size: clamp(1.65rem, 3.5vw, 2.35rem);
+            color: var(--red);
+            margin-bottom: 6px;
+        }
+
+        .result-note {
+            font-size: 0.93rem;
+            color: var(--muted);
+            margin-bottom: 22px;
+        }
+
+        /* Форма быстрого звонка */
+        .lead-form {
+            max-width: 640px;
+            margin: 0 auto;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .phone-input {
+            flex: 1 1 250px;
+            padding: 15px 18px;
+            font-family: var(--font-body);
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: var(--ink);
+            background: #fff;
+            border: 2.5px solid var(--ink);
+            border-radius: 8px;
+            box-shadow: inset 3px 3px 0 rgba(0,0,0,0.06);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .phone-input:focus {
+            border-color: var(--red);
+        }
+
+        .form-status {
+            margin-top: 16px;
+            padding: 14px 18px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: none;
+            max-width: 640px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .form-status.success {
+            display: block;
+            background: #E6F6EC;
+            color: var(--success);
+            border: 2px solid var(--success);
+        }
+
+        .form-status.error {
+            display: block;
+            background: #FCECE9;
+            color: var(--red-dark);
+            border: 2px solid var(--red);
+        }
+
+        .alt-messengers {
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1.5px dashed #CFC6B4;
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+
+        .alt-messengers-row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        /* ================= ПРАЙС ================= */
+        .price-card {
+            background: #fff;
+            border: 3px solid var(--ink);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 8px 8px 0 var(--ink);
+        }
+
+        .price-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .price-table th, .price-table td {
+            padding: 16px 20px;
+            text-align: left;
+            border-bottom: 1.5px solid #E8E2D5;
+        }
+
+        .price-table th {
+            background: var(--teal-dark);
+            color: var(--gold);
+            font-family: var(--font-display);
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .price-table tbody tr:hover { background: #FDF9F0; }
+
+        .price-num {
+            font-family: var(--font-display);
+            color: var(--red);
+            font-size: 1.12rem;
+            white-space: nowrap;
+        }
+
+        /* ================= ОТЗЫВЫ ================= */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .review-card {
+            background: #fff;
+            border: 3px solid var(--ink);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 6px 6px 0 var(--teal);
+        }
+
+        .review-stars { color: var(--gold); margin-bottom: 10px; font-size: 0.95rem; }
+        .review-text { font-size: 0.95rem; margin-bottom: 16px; color: #2D3136; }
+        .review-author {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1.5px dashed #DDD6C8;
+            padding-top: 12px;
+            font-size: 0.88rem;
+        }
+        .review-author strong { font-family: var(--font-display); }
+        .review-author span { color: var(--teal); font-weight: 700; }
+
+        /* ================= FAQ ================= */
+        .faq-list { max-width: 840px; margin: 0 auto; }
+        .faq-item {
+            background: #fff;
+            border: 3px solid var(--ink);
+            border-radius: 10px;
+            margin-bottom: 14px;
+            box-shadow: 4px 4px 0 var(--ink);
+            overflow: hidden;
+        }
+
+        .faq-q {
+            width: 100%;
+            background: transparent;
+            border: none;
+            padding: 18px 22px;
+            text-align: left;
+            font-family: var(--font-display);
+            font-size: 1.02rem;
+            color: var(--ink);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .faq-q i { color: var(--red); transition: transform 0.25s; }
+        .faq-item.open .faq-q i { transform: rotate(45deg); }
+
+        .faq-a {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding: 0 22px;
+            color: #42474E;
+            font-size: 0.96rem;
+        }
+
+        .faq-item.open .faq-a {
+            max-height: 260px;
+            padding: 0 22px 18px;
+        }
+
+        /* ================= ПОДВАЛ ================= */
+        footer {
+            background: var(--bg-dark);
+            color: #B8B2A7;
+            border-top: 5px solid var(--gold);
+            padding: 44px 0 90px;
+            text-align: center;
+        }
+
+        .footer-phone {
+            display: inline-block;
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            color: var(--gold);
+            text-decoration: none;
+            margin: 12px 0;
+        }
+
+        /* ================= МОБИЛЬНАЯ ПАНЕЛЬ ================= */
+        .mobile-dock {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg-dark);
+            border-top: 3px solid var(--gold);
+            padding: 10px 12px;
+            z-index: 600;
+            grid-template-columns: 1.2fr 1fr 1fr;
+            gap: 8px;
+        }
+
+        .mobile-dock a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 11px 8px;
+            border-radius: 8px;
+            font-family: var(--font-display);
+            font-size: 0.85rem;
+            text-decoration: none;
+            color: #fff;
+        }
+
+        /* Анимация появления */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+            .hero-grid, .compare-grid { grid-template-columns: 1fr; }
+            .hero { padding: 40px 0 54px; }
+            .terminal { padding: 26px 18px; }
+            .mobile-dock { display: grid; }
+            .price-table th:nth-child(2), .price-table td:nth-child(2) { display: none; }
+        }
     </style>
 </head>
-<body class="antialiased selection:bg-retro-terracotta selection:text-white">
+<body>
 
-    <div class="noise-overlay"></div>
-
-    <div class="bg-retro-teal border-b border-retro-terracotta/30 py-2 px-4 relative z-50">
-        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between text-xs sm:text-sm font-semibold tracking-wider font-display uppercase">
-            <div class="flex items-center gap-2 text-retro-ivory">
-                <span class="relative flex h-3 w-3">
-                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-retro-gold opacity-75"></span>
-                  <span class="relative inline-flex rounded-full h-3 w-3 bg-retro-gold"></span>
-                </span>
-                Статус мастера: <span class="text-retro-gold">Свободен для выезда по Астрахани</span>
-            </div>
-            <div class="text-retro-muted hidden sm:block">
-                Дежурство: 07:00 – 23:00 без выходных
-            </div>
-        </div>
-    </div>
-
-    <header class="sticky top-0 z-40 bg-retro-graphite/90 backdrop-blur-lg border-b border-retro-ivory/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
-            
-            <a href="#" class="flex items-center gap-4 group">
-                <!-- Интеграция логотипа пользователя -->
-                <div class="relative w-16 h-16 rounded-full border-2 border-retro-gold p-0.5 overflow-hidden shadow-[0_0_15px_rgba(229,169,60,0.2)] group-hover:scale-105 transition-transform duration-300">
-                    <img src="logo.jpg" alt="Doctor Frost 30" class="w-full h-full object-cover rounded-full" onerror="this.src='https://placehold.co/100x100/1F3F4D/E5A93C?text=DF'">
-                </div>
-                <div class="flex flex-col">
-                    <span class="font-impact text-2xl tracking-widest text-retro-ivory uppercase leading-none">DOCTOR FROST 30</span>
-                    <span class="font-script text-xl text-retro-terracotta -mt-1 glow-text">Честный сервис</span>
+    <!-- ШАПКА -->
+    <header>
+        <div class="container header-inner">
+            <a href="#" class="brand">
+                <img src="logo.jpg" alt="Doctor Frost 30" class="brand-logo" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%23C8432A%22/><text x=%2250%22 y=%2258%22 font-size=%2226%22 fill=%22white%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-weight=%22bold%22>DF30</text></svg>'">
+                <div>
+                    <div class="brand-title">DOCTOR FROST 30</div>
+                    <span class="brand-sub">Честный сервис • Мастер Ринат</span>
                 </div>
             </a>
 
-            <div class="hidden lg:flex items-center gap-8 font-display uppercase tracking-widest text-sm text-retro-muted">
-                <a href="#about" class="hover:text-retro-gold transition-colors">О мастере</a>
-                <a href="#comparison" class="hover:text-retro-gold transition-colors">В чем обман фирм</a>
-                <a href="#calculator" class="text-retro-terracotta hover:text-retro-gold transition-colors">Рассчитать цену</a>
-            </div>
+            <ul class="nav-links">
+                <li><a href="#compare">Почему я</a></li>
+                <li><a href="#calc">Расчёт цены</a></li>
+                <li><a href="#price">Прайс</a></li>
+                <li><a href="#reviews">Отзывы</a></li>
+                <li><a href="#faq">Вопросы</a></li>
+            </ul>
 
-            <div class="flex items-center gap-4">
-                <div class="hidden sm:block text-right">
-                    <div class="text-[10px] text-retro-muted uppercase tracking-widest font-bold">Личный номер Рината</div>
-                    <a href="tel:+79093721717" class="font-impact text-xl text-retro-ivory hover:text-retro-gold transition-colors tracking-wider">
-                        +7 (909) 372-17-17
-                    </a>
-                </div>
-                <a href="tel:+79093721717" class="md:hidden flex items-center justify-center w-10 h-10 rounded-full bg-retro-terracotta text-white shadow-[0_0_15px_rgba(184,59,38,0.5)]">
-                    <i data-lucide="phone" class="w-5 h-5"></i>
-                </a>
-            </div>
+            <a href="tel:+79093721717" class="header-phone">
+                <i class="fa-solid fa-phone"></i> +7 (909) 372-17-17
+            </a>
         </div>
     </header>
 
-    <section class="relative pt-12 pb-24 md:pt-20 md:pb-32 px-4 overflow-hidden">
-        <!-- Декоративные элементы фона -->
-        <div class="absolute top-1/4 left-0 w-96 h-96 bg-retro-teal/20 rounded-full blur-[120px] pointer-events-none"></div>
-        <div class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-retro-terracotta/10 rounded-full blur-[150px] pointer-events-none"></div>
-
-        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center relative z-10 reveal">
-            
-            <div class="space-y-8 text-center lg:text-left">
-                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-retro-gold/30 bg-retro-gold/10 text-retro-gold font-display uppercase tracking-widest text-xs font-semibold backdrop-blur-sm">
-                    <i data-lucide="shield-alert" class="w-4 h-4"></i>
-                    Холодильник сдался жаре?
-                </div>
-
-                <h1 class="font-impact text-5xl sm:text-6xl md:text-7xl uppercase leading-[1.05] tracking-wide text-retro-ivory">
-                    Спасу ваши <br>
-                    продукты за <span class="text-retro-terracotta">45 минут</span>
-                </h1>
-
-                <p class="text-lg text-retro-muted max-w-xl mx-auto lg:mx-0 font-medium leading-relaxed">
-                    Частный мастер <span class="text-retro-gold font-bold">Ринат</span>. Работаю сам на себя без диспетчеров-посредников. Называю <strong class="text-retro-ivory border-b border-retro-terracotta">точную цену до ремонта</strong>. Оригинальные детали с собой.
-                </p>
-
-                <div class="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
-                    <a href="#calculator" class="btn-retro w-full sm:w-auto px-8 py-4 bg-retro-terracotta border-2 border-retro-terracotta font-display uppercase font-bold text-white tracking-widest text-lg text-center shadow-retro-gold flex items-center justify-center gap-3">
-                        <i data-lucide="calculator" class="w-5 h-5"></i>
-                        Рассчитать стоимость
-                    </a>
-                    <a href="https://wa.me/79093721717?text=Здравствуйте,%20Ринат!%20Срочно%20нужен%20ремонт%20холодильника." target="_blank" class="w-full sm:w-auto px-8 py-4 bg-transparent border-2 border-retro-gold text-retro-gold font-display uppercase font-bold tracking-widest text-lg text-center hover:bg-retro-gold/10 transition-colors flex items-center justify-center gap-3">
-                        <i data-lucide="message-circle" class="w-5 h-5"></i>
-                        Написать в WhatsApp
-                    </a>
-                </div>
-            </div>
-
-            <!-- Композиция справа: Рейтинг и триггеры -->
-            <div class="relative lg:h-[500px] flex items-center justify-center">
-                <div class="absolute inset-0 bg-gradient-to-tr from-retro-teal/30 to-transparent border border-retro-teal/50 rounded-2xl transform rotate-3"></div>
-                
-                <div class="relative bg-retro-dark border-2 border-retro-ivory/10 p-8 rounded-2xl shadow-glass w-full max-w-md space-y-6 transform -rotate-2 hover:rotate-0 transition-transform duration-500">
-                    
-                    <div class="flex items-center gap-4 border-b border-retro-ivory/10 pb-6">
-                        <div class="w-16 h-16 bg-retro-gold/20 rounded-full flex items-center justify-center border border-retro-gold/50">
-                            <i data-lucide="award" class="w-8 h-8 text-retro-gold"></i>
-                        </div>
-                        <div>
-                            <div class="font-display text-2xl uppercase tracking-wider text-retro-ivory">Высший класс</div>
-                            <div class="flex text-retro-gold mt-1">
-                                ★★★★★ <span class="text-retro-muted ml-2 font-sans text-sm">3800+ ремонтов</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <ul class="space-y-4 font-medium text-retro-ivory">
-                        <li class="flex items-start gap-3">
-                            <i data-lucide="check-square" class="w-5 h-5 text-retro-terracotta mt-0.5 shrink-0"></i>
-                            <span><strong>Выезд во все районы:</strong> Кировский, Советский, Ленинский, Трусово, Бабаевского.</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <i data-lucide="check-square" class="w-5 h-5 text-retro-terracotta mt-0.5 shrink-0"></i>
-                            <span><strong>Бесплатная диагностика</strong> при согласии на ремонт. Никаких скрытых платежей.</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <i data-lucide="check-square" class="w-5 h-5 text-retro-terracotta mt-0.5 shrink-0"></i>
-                            <span>Официальный <strong>гарантийный талон</strong> с печатью сроком до 24 месяцев.</span>
-                        </li>
-                    </ul>
-
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <div class="marquee-wrapper reveal">
-        <div class="marquee-content">
-            <!-- Дублируем контент для бесконечного эффекта -->
-            <span class="marquee-text">★ DOCTOR FROST 30 ★</span>
-            <span class="marquee-text">ЧЕСТНЫЙ СЕРВИС</span>
-            <span class="marquee-text">★ АСТРАХАНЬ ★</span>
-            <span class="marquee-text">РАБОТАЮ НА СЕБЯ БЕЗ НАЦЕНОК</span>
-            <span class="marquee-text">★ ГАРАНТИЯ ДО 2 ЛЕТ ★</span>
-            <span class="marquee-text">ОРИГИНАЛЬНЫЕ ЗАПЧАСТИ</span>
-            
-            <span class="marquee-text">★ DOCTOR FROST 30 ★</span>
-            <span class="marquee-text">ЧЕСТНЫЙ СЕРВИС</span>
-            <span class="marquee-text">★ АСТРАХАНЬ ★</span>
-            <span class="marquee-text">РАБОТАЮ НА СЕБЯ БЕЗ НАЦЕНОК</span>
-            <span class="marquee-text">★ ГАРАНТИЯ ДО 2 ЛЕТ ★</span>
-            <span class="marquee-text">ОРИГИНАЛЬНЫЕ ЗАПЧАСТИ</span>
+    <!-- БЕГУЩАЯ СТРОКА -->
+    <div class="marquee-wrap">
+        <div class="marquee-track">
+            <span><i class="fa-solid fa-star"></i> АСТРАХАНЬ И ПРИГОРОД</span>
+            <span><i class="fa-solid fa-bolt"></i> ВЫЕЗД ОТ 45 МИНУТ</span>
+            <span><i class="fa-solid fa-user-check"></i> РАБОТАЮ САМ — БЕЗ ПОСРЕДНИКОВ</span>
+            <span><i class="fa-solid fa-shield-halved"></i> ГАРАНТИЯ ДО 2 ЛЕТ</span>
+            <span><i class="fa-solid fa-snowflake"></i> СПАСАЮ ПРОДУКТЫ В ЛЮБУЮ ЖАРУ</span>
+            <span><i class="fa-solid fa-star"></i> АСТРАХАНЬ И ПРИГОРОД</span>
+            <span><i class="fa-solid fa-bolt"></i> ВЫЕЗД ОТ 45 МИНУТ</span>
+            <span><i class="fa-solid fa-user-check"></i> РАБОТАЮ САМ — БЕЗ ПОСРЕДНИКОВ</span>
+            <span><i class="fa-solid fa-shield-halved"></i> ГАРАНТИЯ ДО 2 ЛЕТ</span>
+            <span><i class="fa-solid fa-snowflake"></i> СПАСАЮ ПРОДУКТЫ В ЛЮБУЮ ЖАРУ</span>
         </div>
     </div>
 
-    <section id="comparison" class="py-24 px-4 bg-retro-graphite">
-        <div class="max-w-7xl mx-auto reveal">
-            <div class="text-center mb-16 space-y-4">
-                <span class="font-script text-3xl text-retro-terracotta glow-text">Горькая правда рынка</span>
-                <h2 class="font-impact text-4xl sm:text-5xl uppercase tracking-wide text-retro-ivory">
-                    Агентства-посредники <span class="text-retro-gold">VS</span> Мастер Ринат
-                </h2>
-                <p class="text-retro-muted max-w-2xl mx-auto">90% сайтов в поиске — это колл-центры, продающие заявки студентам. Посмотрите, за что вы переплачиваете.</p>
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <div class="live-status">
+                    <span class="pulse-dot"></span>
+                    Сейчас в Астрахани • Свободен для выезда
+                </div>
+                <h1>
+                    Ремонт холодильников <span class="accent">в Астрахани</span>
+                    <span class="script-line">Честно, на дому, за 1 визит</span>
+                </h1>
+                <p class="hero-desc">
+                    Привет, я <strong>Ринат</strong> — частный мастер. Работаю <strong>один, сам на себя</strong>, без диспетчеров и наценок сервисных фирм. Лично отвечаю на звонок, называю реальную цену до начала работ и спасаю ваши продукты в день обращения.
+                </p>
+
+                <div class="cta-row">
+                    <a href="tel:+79093721717" class="btn btn-red">
+                        <i class="fa-solid fa-phone-volume"></i> Позвонить Ринату
+                    </a>
+                    <a href="#calc" class="btn btn-outline">
+                        <i class="fa-solid fa-calculator"></i> Узнать цену за 30 сек
+                    </a>
+                </div>
+
+                <div class="cta-row">
+                    <a href="#" class="btn btn-sm btn-max js-max-link" target="_blank">
+                        <i class="fa-solid fa-comment-dots"></i> MAX
+                    </a>
+                    <a href="#" class="btn btn-sm btn-wa js-wa-link" target="_blank">
+                        <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                    </a>
+                    <a href="#" class="btn btn-sm btn-tg js-tg-link" target="_blank">
+                        <i class="fa-brands fa-telegram"></i> Telegram
+                    </a>
+                </div>
+
+                <div class="hero-metrics">
+                    <div class="metric-item">
+                        <strong>11+ лет</strong>
+                        <span>личный опыт в Астрахани</span>
+                    </div>
+                    <div class="metric-item">
+                        <strong>от 45 мин</strong>
+                        <span>срочный выезд на дом</span>
+                    </div>
+                    <div class="metric-item">
+                        <strong>0 ₽</strong>
+                        <span>диагностика при ремонте</span>
+                    </div>
+                </div>
             </div>
 
-            <div class="grid md:grid-cols-2 gap-8 relative">
-                <!-- Декоративный разделитель VS -->
-                <div class="hidden md:flex absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 bg-retro-graphite border-2 border-retro-ivory/20 rounded-full items-center justify-center font-impact text-2xl text-retro-ivory z-10">VS</div>
+            <div class="hero-badge-card">
+                <div class="stamp-ribbon">Личный бренд • г. Астрахань</div>
+                <img src="logo.jpg" alt="Doctor Frost 30 логотип" class="hero-logo-big" onerror="this.style.display='none'">
+                <h3>МАСТЕР РИНАТ</h3>
+                <div class="master-role">«Делаю как для себя»</div>
+                <ul class="badge-checklist">
+                    <li><i class="fa-solid fa-check-circle"></i> Трубку беру лично я, не колл-центр</li>
+                    <li><i class="fa-solid fa-check-circle"></i> Озвучиваю точную цену ДО ремонта</li>
+                    <li><i class="fa-solid fa-check-circle"></i> Все ходовые запчасти с собой в машине</li>
+                    <li><i class="fa-solid fa-check-circle"></i> Сменная обувь и порядок на кухне</li>
+                </ul>
+            </div>
+        </div>
+    </section>
 
-                <!-- Карточка обмана -->
-                <div class="bg-retro-dark border border-retro-terracotta/30 p-8 rounded-2xl relative overflow-hidden">
-                    <div class="absolute top-0 right-0 w-32 h-32 bg-retro-terracotta/10 rounded-bl-full pointer-events-none"></div>
-                    <div class="font-display text-2xl uppercase tracking-widest text-retro-terracotta mb-6 flex items-center gap-3">
-                        <i data-lucide="x-octagon" class="w-6 h-6"></i> Фирмы-агрегаторы
-                    </div>
-                    <ul class="space-y-6">
-                        <li class="flex gap-4">
-                            <span class="font-impact text-2xl text-retro-terracotta/50">01</span>
-                            <div>
-                                <h4 class="font-bold text-retro-ivory text-lg">Замануха низкой ценой</h4>
-                                <p class="text-retro-muted text-sm mt-1">По телефону говорят «от 500 рублей», а разобрав холодильник, выкатывают счет на 15 000 ₽.</p>
-                            </div>
-                        </li>
-                        <li class="flex gap-4">
-                            <span class="font-impact text-2xl text-retro-terracotta/50">02</span>
-                            <div>
-                                <h4 class="font-bold text-retro-ivory text-lg">Приезжают когда хотят</h4>
-                                <p class="text-retro-muted text-sm mt-1">Обещают мастера через час, а по факту вы ждете до вечера, пока продукты тают.</p>
-                            </div>
-                        </li>
-                        <li class="flex gap-4">
-                            <span class="font-impact text-2xl text-retro-terracotta/50">03</span>
-                            <div>
-                                <h4 class="font-bold text-retro-ivory text-lg">Фейковая гарантия</h4>
-                                <p class="text-retro-muted text-sm mt-1">Дают бумажку без печати. При повторной поломке номер блокируется или «мастер уволился».</p>
-                            </div>
-                        </li>
+    <!-- СРАВНЕНИЕ (ЗАКРЫТИЕ БОЛЕЙ) -->
+    <section id="compare" class="block">
+        <div class="container">
+            <div class="section-head reveal">
+                <div class="section-kicker">Честный разговор</div>
+                <h2 class="section-title">Почему вызывать частника выгоднее и спокойнее</h2>
+                <p class="section-sub">На Авито и в поиске 80% объявлений — это федеральные колл-центры под видом «частного мастера». Вот в чём разница:</p>
+            </div>
+
+            <div class="compare-grid reveal">
+                <div class="compare-card compare-bad">
+                    <h3><i class="fa-solid fa-triangle-exclamation" style="color:#B42318;"></i> Сайты-агрегаторы и фирмы</h3>
+                    <ul class="compare-list">
+                        <li><i class="fa-solid fa-xmark"></i> Обещают «ремонт от 500 ₽», а по факту выставляют счёт на 12 000–18 000 ₽ за мелкую работу.</li>
+                        <li><i class="fa-solid fa-xmark"></i> Присылают случайного стажёра, который отдаёт 50% комиссии диспетчеру — отсюда дикие накрутки.</li>
+                        <li><i class="fa-solid fa-xmark"></i> Если холодильник снова сломается через неделю — по телефону «гарантии» просто перестают брать трубку.</li>
+                        <li><i class="fa-solid fa-xmark"></i> Увозят технику в «мастерскую» и затягивают ремонт на неделю, пока портятся продукты.</li>
                     </ul>
                 </div>
 
-                <!-- Карточка Рината -->
-                <div class="bg-retro-teal/20 border-2 border-retro-teal p-8 rounded-2xl relative overflow-hidden shadow-retro-teal">
-                    <div class="absolute top-0 right-0 w-32 h-32 bg-retro-teal/30 rounded-bl-full pointer-events-none"></div>
-                    <div class="font-display text-2xl uppercase tracking-widest text-retro-gold mb-6 flex items-center gap-3">
-                        <i data-lucide="check-circle-2" class="w-6 h-6"></i> Doctor Frost 30
-                    </div>
-                    <ul class="space-y-6">
-                        <li class="flex gap-4">
-                            <span class="font-impact text-2xl text-retro-gold/50">01</span>
-                            <div>
-                                <h4 class="font-bold text-retro-ivory text-lg">Честная цена ДО работ</h4>
-                                <p class="text-retro-muted text-sm mt-1">После бесплатной диагностики называю точную сумму. Если не согласны — собираю инструмент и ухожу.</p>
-                            </div>
-                        </li>
-                        <li class="flex gap-4">
-                            <span class="font-impact text-2xl text-retro-gold/50">02</span>
-                            <div>
-                                <h4 class="font-bold text-retro-ivory text-lg">Пунктуальность и срочность</h4>
-                                <p class="text-retro-muted text-sm mt-1">Я местный. Знаю Астрахань. Приезжаю за 45 минут, чтобы спасти вашу морозилку от разморозки.</p>
-                            </div>
-                        </li>
-                        <li class="flex gap-4">
-                            <span class="font-impact text-2xl text-retro-gold/50">03</span>
-                            <div>
-                                <h4 class="font-bold text-retro-ivory text-lg">Личная ответственность</h4>
-                                <p class="text-retro-muted text-sm mt-1">Выписываю официальный бланк с гарантией до 2 лет. Я дорожу своим именем в городе.</p>
-                            </div>
-                        </li>
+                <div class="compare-card compare-good">
+                    <h3><i class="fa-solid fa-award" style="color:#16794A;"></i> Мастер Ринат (Doctor Frost 30)</h3>
+                    <ul class="compare-list">
+                        <li><i class="fa-solid fa-check"></i> <strong>Без посредников:</strong> вы платите напрямую за работу и деталь, без 50% наценки агрегаторам.</li>
+                        <li><i class="fa-solid fa-check"></i> <strong>Фиксированная смета:</strong> сначала диагностика и согласование цены, и только потом ремонт.</li>
+                        <li><i class="fa-solid fa-check"></i> <strong>Ремонт за 1 приезд:</strong> 9 из 10 поломок устраняю прямо на вашей кухне за 40–90 минут.</li>
+                        <li><i class="fa-solid fa-check"></i> <strong>Личная репутация:</strong> я живу и работаю в Астрахани, мой номер не меняется годами — всегда на связи.</li>
                     </ul>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="calculator" class="py-24 px-4 relative">
-        <div class="absolute inset-0 bg-[#16191c] transform skew-y-[-2deg] z-0"></div>
-        
-        <div class="max-w-4xl mx-auto relative z-10 reveal">
-            <div class="text-center mb-12 space-y-4">
-                <span class="font-script text-3xl text-retro-terracotta glow-text">Диагностический пульт</span>
-                <h2 class="font-impact text-4xl sm:text-5xl uppercase tracking-wide text-retro-ivory">
-                    Рассчитайте цену в 3 клика
-                </h2>
-                <p class="text-retro-muted">Ответьте на вопросы, и система сгенерирует готовое сообщение для отправки мне в мессенджер.</p>
-            </div>
-
-            <div class="bg-retro-dark border-4 border-retro-ivory/10 p-6 md:p-10 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
-                
-                <!-- Прогресс-бар -->
-                <div class="flex justify-between mb-8 relative">
-                    <div class="absolute top-1/2 left-0 w-full h-1 bg-retro-graphite -translate-y-1/2 z-0 rounded-full"></div>
-                    <div id="quiz-progress" class="absolute top-1/2 left-0 w-1/3 h-1 bg-retro-gold -translate-y-1/2 z-0 rounded-full transition-all duration-500"></div>
-                    
-                    <div class="w-8 h-8 rounded-full bg-retro-gold text-retro-graphite font-bold flex items-center justify-center relative z-10 border-4 border-retro-dark quiz-step-indicator active">1</div>
-                    <div class="w-8 h-8 rounded-full bg-retro-graphite text-retro-muted font-bold flex items-center justify-center relative z-10 border-4 border-retro-dark quiz-step-indicator">2</div>
-                    <div class="w-8 h-8 rounded-full bg-retro-graphite text-retro-muted font-bold flex items-center justify-center relative z-10 border-4 border-retro-dark quiz-step-indicator">3</div>
+    <!-- ИНТЕРАКТИВНЫЙ КАЛЬКУЛЯТОР С ОТПРАВКОЙ В MAX ЧЕРЕЗ SEND.PHP -->
+    <section id="calc" class="block block-alt">
+        <div class="container">
+            <div class="terminal reveal">
+                <div class="terminal-top">
+                    <div>
+                        <h2>Ретро-терминал расчёта цены</h2>
+                        <p style="color:#B8B2A7; font-size:0.95rem;">Выберите 3 пункта и оставьте номер — заявка моментально улетит мне в мессенджер</p>
+                    </div>
+                    <div style="font-family: var(--font-script); color: var(--gold); font-size: 1.3rem;">doctorfrost30.ru</div>
                 </div>
 
-                <!-- Шаг 1: Поломка -->
-                <div id="step-1" class="quiz-step">
-                    <h3 class="font-display text-2xl uppercase tracking-wide text-retro-ivory mb-6 text-center">Что случилось с техникой?</h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <button class="quiz-option p-4 rounded-xl border-2 border-retro-ivory/10 bg-retro-graphite text-left hover:border-retro-gold flex items-center justify-between group" data-value="Не холодит / не морозит">
-                            <span class="font-bold text-retro-ivory group-hover:text-retro-gold transition-colors">Не холодит / теплая камера</span>
-                            <i data-lucide="thermometer-sun" class="w-5 h-5 text-retro-muted"></i>
+                <div class="step-label"><span class="step-num">1</span> Что случилось с холодильником?</div>
+                <div class="opts-grid" id="group-problem">
+                    <button type="button" class="opt-btn active" data-val="Не морозит камера" data-price="1 500 – 3 200 ₽" data-cause="Частая причина: утечка фреона, засор или датчик">
+                        <i class="fa-solid fa-temperature-high"></i> Не морозит камера
+                    </button>
+                    <button type="button" class="opt-btn" data-val="Намораживает шубу / лёд" data-price="1 300 – 2 800 ₽" data-cause="Частая причина: система No Frost (ТЭН/датчик) или термостат">
+                        <i class="fa-solid fa-icicles"></i> Намораживает лёд
+                    </button>
+                    <button type="button" class="opt-btn" data-val="Течёт вода" data-price="1 100 – 2 200 ₽" data-cause="Частая причина: засор дренажа или неисправность оттайки">
+                        <i class="fa-solid fa-droplet"></i> Течёт вода
+                    </button>
+                    <button type="button" class="opt-btn" data-val="Шумит, гудит или щёлкает" data-price="1 200 – 3 500 ₽" data-cause="Частая причина: пусковое реле, вентилятор или компрессор">
+                        <i class="fa-solid fa-volume-high"></i> Шумит / щёлкает
+                    </button>
+                    <button type="button" class="opt-btn" data-val="Не включается вообще" data-price="1 400 – 3 800 ₽" data-cause="Частая причина: модуль управления, реле или мотор">
+                        <i class="fa-solid fa-power-off"></i> Не включается
+                    </button>
+                    <button type="button" class="opt-btn" data-val="Мигает ошибка / пищит" data-price="1 400 – 3 000 ₽" data-cause="Частая причина: датчик температуры или электронная плата">
+                        <i class="fa-solid fa-bell"></i> Пищит / ошибка
+                    </button>
+                </div>
+
+                <div class="step-label"><span class="step-num">2</span> Марка холодильника</div>
+                <div class="opts-grid" id="group-brand">
+                    <button type="button" class="opt-btn active" data-val="Атлант / Бирюса">Атлант / Бирюса</button>
+                    <button type="button" class="opt-btn" data-val="Indesit / Ariston">Indesit / Ariston</button>
+                    <button type="button" class="opt-btn" data-val="LG / Samsung">LG / Samsung</button>
+                    <button type="button" class="opt-btn" data-val="Bosch / Siemens / Liebherr">Bosch / Liebherr</button>
+                    <button type="button" class="opt-btn" data-val="Haier / Beko / Stinol">Haier / Beko / Stinol</button>
+                    <button type="button" class="opt-btn" data-val="Другая марка">Другая марка</button>
+                </div>
+
+                <div class="step-label"><span class="step-num">3</span> Ваш район Астрахани</div>
+                <div class="opts-grid" id="group-district">
+                    <button type="button" class="opt-btn active" data-val="Кировский район">Кировский</button>
+                    <button type="button" class="opt-btn" data-val="Советский район">Советский</button>
+                    <button type="button" class="opt-btn" data-val="Ленинский район">Ленинский</button>
+                    <button type="button" class="opt-btn" data-val="Трусовский район">Трусово</button>
+                    <button type="button" class="opt-btn" data-val="мкр. Бабаевского">Бабаевского</button>
+                    <button type="button" class="opt-btn" data-val="Пригород / Область">Пригород</button>
+                </div>
+
+                <div class="terminal-result">
+                    <div class="result-cause" id="res-cause">Частая причина: утечка фреона, засор или датчик</div>
+                    <div style="font-weight:700; color:var(--muted); font-size:0.9rem;">Ориентировочная стоимость:</div>
+                    <div class="result-price" id="res-price">1 500 – 3 200 ₽</div>
+                    <div class="result-note">Оставьте номер — я сам перезвоню за 5–10 минут, подскажу точнее и скажу, во сколько смогу приехать</div>
+
+                    <form class="lead-form" id="lead-form">
+                        <!-- Скрытое поле для защиты от спам-ботов -->
+                        <input type="text" id="hp-field" name="website" style="display:none;" tabindex="-1" autocomplete="off">
+                        <input type="tel" id="client-phone" class="phone-input" placeholder="+7 (___) ___-__-__" required autocomplete="tel">
+                        <button type="submit" id="submit-btn" class="btn btn-red-solid">
+                            <i class="fa-solid fa-paper-plane"></i> Перезвоните мне
                         </button>
-                        <button class="quiz-option p-4 rounded-xl border-2 border-retro-ivory/10 bg-retro-graphite text-left hover:border-retro-gold flex items-center justify-between group" data-value="Течет вода">
-                            <span class="font-bold text-retro-ivory group-hover:text-retro-gold transition-colors">Течет вода снизу / внутри</span>
-                            <i data-lucide="droplets" class="w-5 h-5 text-retro-muted"></i>
-                        </button>
-                        <button class="quiz-option p-4 rounded-xl border-2 border-retro-ivory/10 bg-retro-graphite text-left hover:border-retro-gold flex items-center justify-between group" data-value="Шумит / Щелкает">
-                            <span class="font-bold text-retro-ivory group-hover:text-retro-gold transition-colors">Громко шумит или щелкает</span>
-                            <i data-lucide="volume-2" class="w-5 h-5 text-retro-muted"></i>
-                        </button>
-                        <button class="quiz-option p-4 rounded-xl border-2 border-retro-ivory/10 bg-retro-graphite text-left hover:border-retro-gold flex items-center justify-between group" data-value="Намораживает лед (шуба)">
-                            <span class="font-bold text-retro-ivory group-hover:text-retro-gold transition-colors">Намораживает ледяную шубу</span>
-                            <i data-lucide="snowflake" class="w-5 h-5 text-retro-muted"></i>
-                        </button>
-                        <button class="quiz-option p-4 rounded-xl border-2 border-retro-ivory/10 bg-retro-graphite text-left hover:border-retro-gold flex items-center justify-between group" data-value="Вообще не включается">
-                            <span class="font-bold text-retro-ivory group-hover:text-retro-gold transition-colors">Вообще не включается</span>
-                            <i data-lucide="power-off" class="w-5 h-5 text-retro-muted"></i>
-                        </button>
-                        <button class="quiz-option p-4 rounded-xl border-2 border-retro-ivory/10 bg-retro-graphite text-left hover:border-retro-gold flex items-center justify-between group" data-value="Пищит / выдает ошибку">
-                            <span class="font-bold text-retro-ivory group-hover:text-retro-gold transition-colors">Пищит или код ошибки</span>
-                            <i data-lucide="alert-triangle" class="w-5 h-5 text-retro-muted"></i>
-                        </button>
-                    </div>
-                </div>
+                    </form>
 
-                <!-- Шаг 2: Марка -->
-                <div id="step-2" class="quiz-step hidden">
-                    <h3 class="font-display text-2xl uppercase tracking-wide text-retro-ivory mb-6 text-center">Какой марки холодильник?</h3>
-                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                        <button class="quiz-option p-4 rounded-xl border-2 border-retro-ivory/10 bg-retro-graphite font-bold text-retro-ivory hover:border-retro-gold text-center" data-value="Атлант">Атлант</button>
-                        <button class="quiz-option p-4 rounded-xl border-2 border-retro-ivory/10 bg-retro-graphite font-bold text-retro-ivory hover:border-retro-gold text-center" data-value="Indesit / Ariston">Indesit / Ariston</button>
-                        <button class="quiz-option p-4 rounded-xl border-2 border-retro-ivory/10 bg-retro-graphite font-bold text-retro-ivory hover:border-retro-gold text-center" data-value="Samsung">Samsung</button>
-                        <button class="quiz-option p-4 rounded-xl border-2 border-retro-ivory/10 bg-retro-graphite font-bold text-retro-ivory hover:border-retro-gold text-center" data-value="LG">LG</button>
-                        <button class="quiz-option p-4 rounded-xl border-2 border-retro-ivory/10 bg-retro-graphite font-bold text-retro-ivory hover:border-retro-gold text-center" data-value="Bosch">Bosch</button>
-                        <button class="quiz-option p-4 rounded-xl border-2 border-retro-ivory/10 bg-retro-graphite font-bold text-retro-ivory hover:border-retro-gold text-center" data-value="Beko">Beko</button>
-                        <button class="quiz-option p-4 rounded-xl border-2 border-retro-ivory/10 bg-retro-graphite font-bold text-retro-ivory hover:border-retro-gold text-center" data-value="Liebherr">Liebherr</button>
-                        <button class="quiz-option p-4 rounded-xl border-2 border-retro-ivory/10 bg-retro-graphite font-bold text-retro-ivory hover:border-retro-gold text-center col-span-2 sm:col-span-1" data-value="Другая марка">Другая марка</button>
-                    </div>
-                </div>
+                    <div id="form-status" class="form-status"></div>
 
-                <!-- Шаг 3: Район -->
-                <div id="step-3" class="quiz-step hidden">
-                    <h3 class="font-display text-2xl uppercase tracking-wide text-retro-ivory mb-6 text-center">Куда нужно приехать?</h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <button class="quiz-option p-4 rounded-xl border-2 border-retro-ivory/10 bg-retro-graphite font-bold text-retro-ivory hover:border-retro-gold text-left flex justify-between" data-value="Кировский район">Кировский (Центр) <i data-lucide="map-pin" class="w-4 h-4 text-retro-muted"></i></button>
-                        <button class="quiz-option p-4 rounded-xl border-2 border-retro-ivory/10 bg-retro-graphite font-bold text-retro-ivory hover:border-retro-gold text-left flex justify-between" data-value="Советский район">Советский (Жилгородок) <i data-lucide="map-pin" class="w-4 h-4 text-retro-muted"></i></button>
-                        <button class="quiz-option p-4 rounded-xl border-2 border-retro-ivory/10 bg-retro-graphite font-bold text-retro-ivory hover:border-retro-gold text-left flex justify-between" data-value="Ленинский район">Ленинский (Бабаевского) <i data-lucide="map-pin" class="w-4 h-4 text-retro-muted"></i></button>
-                        <button class="quiz-option p-4 rounded-xl border-2 border-retro-ivory/10 bg-retro-graphite font-bold text-retro-ivory hover:border-retro-gold text-left flex justify-between" data-value="Трусовский район">Трусово (Военный гор.) <i data-lucide="map-pin" class="w-4 h-4 text-retro-muted"></i></button>
-                        <button class="quiz-option p-4 rounded-xl border-2 border-retro-ivory/10 bg-retro-graphite font-bold text-retro-ivory hover:border-retro-gold text-left flex justify-between sm:col-span-2" data-value="Пригород Астрахани">Пригород (Нариманов, Камызяк и др.) <i data-lucide="map-pin" class="w-4 h-4 text-retro-muted"></i></button>
-                    </div>
-                </div>
-
-                <!-- Результат -->
-                <div id="step-result" class="quiz-step hidden text-center space-y-6">
-                    <div class="inline-block p-4 rounded-full bg-retro-teal/20 border-2 border-retro-teal mb-2">
-                        <i data-lucide="check-circle-2" class="w-12 h-12 text-retro-gold"></i>
-                    </div>
-                    <h3 class="font-impact text-3xl uppercase tracking-wide text-retro-ivory">Диагностика завершена</h3>
-                    
-                    <div class="bg-retro-graphite border border-retro-ivory/10 p-6 rounded-xl inline-block text-left w-full sm:w-auto">
-                        <p class="text-retro-muted text-sm uppercase tracking-widest mb-1">Примерная стоимость:</p>
-                        <div class="font-impact text-4xl text-retro-terracotta mb-4">от 1 500 ₽*</div>
-                        <ul class="text-sm text-retro-ivory space-y-2">
-                            <li><strong class="text-retro-gold">Проблема:</strong> <span id="res-problem"></span></li>
-                            <li><strong class="text-retro-gold">Марка:</strong> <span id="res-brand"></span></li>
-                            <li><strong class="text-retro-gold">Район:</strong> <span id="res-district"></span></li>
-                        </ul>
-                        <p class="text-[10px] text-retro-muted mt-4">* Точная цена определяется после осмотра. Выезд бесплатный при ремонте.</p>
-                    </div>
-
-                    <h4 class="font-display text-lg uppercase tracking-widest text-retro-ivory pt-4">Отправьте данные мастеру в 1 клик:</h4>
-                    
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-                        <a id="link-wa" href="#" target="_blank" class="flex items-center justify-center gap-2 px-4 py-4 rounded-xl bg-[#25D366] text-white font-bold tracking-wide hover:bg-[#1EBE59] transition-colors">
-                            <i data-lucide="message-circle" class="w-5 h-5"></i> WhatsApp
-                        </a>
-                        <a id="link-tg" href="#" target="_blank" class="flex items-center justify-center gap-2 px-4 py-4 rounded-xl bg-[#229ED9] text-white font-bold tracking-wide hover:bg-[#1C88BA] transition-colors">
-                            <i data-lucide="send" class="w-5 h-5"></i> Telegram
-                        </a>
-                        <a id="link-max" href="#" target="_blank" class="flex items-center justify-center gap-2 px-4 py-4 rounded-xl bg-[#8E24AA] text-white font-bold tracking-wide hover:bg-[#7B1FA2] transition-colors">
-                            <i data-lucide="messages-square" class="w-5 h-5"></i> Max
-                        </a>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <section id="about" class="py-24 px-4 bg-retro-graphite border-y border-retro-ivory/5">
-        <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 items-center reveal">
-            
-            <div class="lg:col-span-5 flex justify-center">
-                <!-- Большой логотип/бейдж как визитная карточка -->
-                <div class="relative w-72 h-72 rounded-full border-4 border-retro-gold p-2 bg-retro-dark shadow-[0_0_40px_rgba(229,169,60,0.15)] group">
-                    <div class="absolute inset-0 border-2 border-dashed border-retro-gold/50 rounded-full animate-[spin_60s_linear_infinite]"></div>
-                    <img src="logo.jpg" alt="Мастер Ринат - Doctor Frost" class="w-full h-full object-cover rounded-full filter grayscale-[20%] sepia-[30%] contrast-125" onerror="this.src='https://placehold.co/400x400/1F3F4D/E5A93C?text=Мастер+Ринат'">
-                    <div class="absolute -bottom-6 -right-6 w-24 h-24 bg-retro-terracotta rounded-full flex items-center justify-center border-4 border-retro-graphite shadow-lg font-impact text-3xl text-white transform rotate-12">
-                        11<br><span class="text-sm font-sans tracking-normal -mt-2 block">ЛЕТ</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="lg:col-span-7 space-y-6">
-                <div class="font-script text-3xl text-retro-terracotta glow-text">Делаю как для себя</div>
-                <h2 class="font-impact text-4xl sm:text-5xl uppercase tracking-wide text-retro-ivory">
-                    Я Ринат. И я отвечаю за свою работу лично.
-                </h2>
-                <div class="space-y-4 text-retro-muted text-lg leading-relaxed font-medium">
-                    <p>
-                        Астрахань — город маленький. Здесь репутация решает всё. Если сделать плохо — завтра к тебе никто не обратится. Поэтому моя главная реклама — это сарафанное радио и рекомендации соседей.
-                    </p>
-                    <p>
-                        Я не диспетчерская служба, которая берет 50% комиссии и присылает случайного человека с улицы. <strong class="text-retro-ivory border-b border-retro-gold">Вы звоните мне — я беру трубку. Я приезжаю к вам. И я даю свою личную гарантию.</strong>
-                    </p>
-                </div>
-
-                <div class="pt-6 grid sm:grid-cols-2 gap-6">
-                    <div class="flex items-start gap-4">
-                        <div class="w-12 h-12 rounded-lg bg-retro-teal/30 border border-retro-teal flex items-center justify-center shrink-0">
-                            <i data-lucide="wrench" class="w-6 h-6 text-retro-gold"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-retro-ivory uppercase tracking-widest font-display text-sm">Лаборатория в багажнике</h4>
-                            <p class="text-sm text-retro-muted mt-1">Горелка, вакуумник, весы для фреона — всё профессиональное оборудование всегда со мной.</p>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-4">
-                        <div class="w-12 h-12 rounded-lg bg-retro-terracotta/20 border border-retro-terracotta/50 flex items-center justify-center shrink-0">
-                            <i data-lucide="shield-check" class="w-6 h-6 text-retro-terracotta"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-retro-ivory uppercase tracking-widest font-display text-sm">Гарантийный талон</h4>
-                            <p class="text-sm text-retro-muted mt-1">Оставляю официальный бланк. Если что-то пойдет не так — приезжаю и переделываю бесплатно.</p>
+                    <div class="alt-messengers">
+                        Или напишите мне напрямую:
+                        <div class="alt-messengers-row">
+                            <a href="#" class="btn btn-sm btn-max js-max-link" target="_blank">
+                                <i class="fa-solid fa-comment-dots"></i> MAX
+                            </a>
+                            <a href="#" id="calc-wa" class="btn btn-sm btn-wa" target="_blank">
+                                <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                            </a>
+                            <a href="#" id="calc-tg" class="btn btn-sm btn-tg" target="_blank">
+                                <i class="fa-brands fa-telegram"></i> Telegram
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -534,147 +1104,315 @@
         </div>
     </section>
 
-    <footer class="bg-[#0a0b0d] py-12 px-4 border-t-4 border-retro-gold text-center relative z-20">
-        <div class="max-w-4xl mx-auto space-y-6">
-            <h2 class="font-impact text-3xl uppercase tracking-wide text-retro-ivory">
-                Холодильник греется? Звоните сейчас!
-            </h2>
-            <p class="text-retro-muted">Бесплатная консультация по телефону. Подскажу, стоит ли ремонтировать или дешевле купить новый.</p>
-            
-            <div class="py-4">
-                <a href="tel:+79093721717" class="inline-flex items-center gap-4 text-4xl sm:text-5xl font-impact text-retro-terracotta hover:text-retro-gold transition-colors glow-text">
-                    +7 (909) 372-17-17
-                </a>
+    <!-- ПРАЙС-ЛИСТ -->
+    <section id="price" class="block">
+        <div class="container">
+            <div class="section-head reveal">
+                <div class="section-kicker">Без скрытых доплат</div>
+                <h2 class="section-title">Честный прайс на основные работы</h2>
+                <p class="section-sub">Окончательную стоимость я всегда называю сразу после диагностики и не меняю её в процессе ремонта.</p>
             </div>
 
-            <div class="flex items-center justify-center gap-4 text-retro-muted/50 text-sm font-display uppercase tracking-widest">
-                <span>Астрахань</span> • <span>Doctor Frost 30</span> • <span>© 2026</span>
+            <div class="price-card reveal">
+                <table class="price-table">
+                    <thead>
+                        <tr>
+                            <th>Услуга</th>
+                            <th>Время работы</th>
+                            <th>Цена</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Выезд по Астрахани и диагностика</strong> (при проведении ремонта)</td>
+                            <td>20–30 мин</td>
+                            <td class="price-num">0 ₽</td>
+                        </tr>
+                        <tr>
+                            <td>Заправка фреоном (R600a / R134a) + поиск и устранение утечки</td>
+                            <td>45–60 мин</td>
+                            <td class="price-num">от 1 500 ₽</td>
+                        </tr>
+                        <tr>
+                            <td>Замена термостата или датчика температуры</td>
+                            <td>30 мин</td>
+                            <td class="price-num">от 1 100 ₽</td>
+                        </tr>
+                        <tr>
+                            <td>Замена пускозащитного реле компрессора</td>
+                            <td>25 мин</td>
+                            <td class="price-num">от 1 200 ₽</td>
+                        </tr>
+                        <tr>
+                            <td>Ремонт системы No Frost (ТЭН, таймер, вентилятор, предохранитель)</td>
+                            <td>40–60 мин</td>
+                            <td class="price-num">от 1 400 ₽</td>
+                        </tr>
+                        <tr>
+                            <td>Устранение засора капиллярной трубки</td>
+                            <td>50 мин</td>
+                            <td class="price-num">от 1 600 ₽</td>
+                        </tr>
+                        <tr>
+                            <td>Замена мотора-компрессора (работа + вакуумирование + заправка)</td>
+                            <td>1,5–2 часа</td>
+                            <td class="price-num">от 3 200 ₽</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
+        </div>
+    </section>
+
+    <!-- ОТЗЫВЫ -->
+    <section id="reviews" class="block block-alt">
+        <div class="container">
+            <div class="section-head reveal">
+                <div class="section-kicker">Репутация в городе</div>
+                <h2 class="section-title">Что говорят клиенты из Астрахани</h2>
+            </div>
+
+            <div class="reviews-grid reveal">
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">«В июле в самую жару потёк Samsung, морозилка полная рыбы и мяса. Позвонила Ринату — приехал через 50 минут, спокойно нашёл проблему с датчиком No Frost, заменил на месте. Никакого развода, цена ровно как договорились.»</p>
+                    <div class="review-author">
+                        <strong>Елена К.</strong>
+                        <span>Советский р-н</span>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">«До Рината вызывал "мастера" по объявлению, тот насчитал 14 тысяч за замену платы. Ринат приехал, прозвонил всё тестером — оказалось, просто сгорело пусковое реле. Обошлось в разы дешевле. Респект за честность!»</p>
+                    <div class="review-author">
+                        <strong>Алексей М.</strong>
+                        <span>мкр. Бабаевского</span>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">«Отличный частный мастер. Пришёл со сменной обувью, аккуратно отодвинул встроенный Bosch, заправил систему и проверил давление. Дал гарантийный талон. Сохранили номер на всякий случай.»</p>
+                    <div class="review-author">
+                        <strong>Динара С.</strong>
+                        <span>Кировский р-н</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="block">
+        <div class="container">
+            <div class="section-head reveal">
+                <div class="section-kicker">Частые вопросы</div>
+                <h2 class="section-title">Отвечаю честно до приезда</h2>
+            </div>
+
+            <div class="faq-list reveal">
+                <div class="faq-item open">
+                    <button class="faq-q">Вы точно приедете сами, а не пришлёте другого человека? <i class="fa-solid fa-plus"></i></button>
+                    <div class="faq-a">Да, я работаю один, сам на себя. На звонок отвечаю я, на вызов приезжаю я, и гарантию даю от своего имени. Никаких посредников и стажёров.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-q">Сколько стоит выезд, если я откажусь от ремонта? <i class="fa-solid fa-plus"></i></button>
+                    <div class="faq-a">Если мы делаем ремонт — выезд и диагностика полностью бесплатны (0 ₽). Если после диагностики выяснится, что ремонт нецелесообразен или вы решите купить новый холодильник, оплачивается только диагностика — 500 ₽.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-q">Нужно ли увозить холодильник в мастерскую? <i class="fa-solid fa-plus"></i></button>
+                    <div class="faq-a">Нет, в 95% случаев ремонт выполняется прямо у вас дома за один приезд. Весь профессиональный инструмент, вакуумный насос, электронный манометр, фреон и ходовые запчасти всегда со мной в машине.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-q">Выезжаете ли в Трусово, на Бабаевского и в пригород? <i class="fa-solid fa-plus"></i></button>
+                    <div class="faq-a">Да, работаю по всей Астрахани (Кировский, Советский, Ленинский, Трусовский районы, Бабаевского, Жилгородок, АЦКК) и выезжаю в ближайший пригород по договорённости.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПОДВАЛ -->
+    <footer>
+        <div class="container">
+            <div style="font-family: var(--font-display); color:#fff; font-size:1.3rem;">DOCTOR FROST 30</div>
+            <div style="font-family: var(--font-script); color:var(--gold); font-size:1.25rem;">Честный сервис • Мастер Ринат</div>
+            <a href="tel:+79093721717" class="footer-phone">+7 (909) 372-17-17</a>
+            <p>г. Астрахань • Ежедневно с 08:00 до 22:00 без выходных</p>
+            <p style="margin-top:12px; font-size:0.8rem; opacity:0.65;">doctorfrost30.ru — Частный мастер по ремонту холодильников</p>
         </div>
     </footer>
 
-    <!-- Плавающая панель связи для мобилок -->
-    <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
-        <!-- Меню свернутое по умолчанию -->
-        <div id="fab-menu" class="hidden flex-col gap-3 mb-2 scale-95 opacity-0 transition-all duration-300 origin-bottom-right">
-            <a href="https://wa.me/79093721717?text=Здравствуйте,%20Ринат!%20Срочно%20нужен%20ремонт%20холодильника." target="_blank" class="flex items-center gap-3 bg-[#25D366] text-white px-4 py-3 rounded-full font-bold shadow-lg hover:bg-[#1EBE59]">
-                <span class="text-sm uppercase tracking-wider">WhatsApp</span>
-                <i data-lucide="message-circle" class="w-5 h-5"></i>
-            </a>
-            <a href="tel:+79093721717" class="flex items-center gap-3 bg-retro-terracotta text-white px-4 py-3 rounded-full font-bold shadow-lg hover:bg-retro-dark-red">
-                <span class="text-sm uppercase tracking-wider">Позвонить</span>
-                <i data-lucide="phone" class="w-5 h-5"></i>
-            </a>
-        </div>
-        
-        <!-- Главная кнопка FAB -->
-        <button id="fab-btn" class="w-16 h-16 rounded-full bg-retro-gold text-retro-graphite flex items-center justify-center shadow-[0_0_25px_rgba(229,169,60,0.4)] hover:scale-110 transition-transform duration-300">
-            <i data-lucide="message-square-plus" class="w-7 h-7"></i>
-        </button>
+    <!-- НИЖНЯЯ МОБИЛЬНАЯ ПАНЕЛЬ -->
+    <div class="mobile-dock">
+        <a href="tel:+79093721717" style="background: var(--red);"><i class="fa-solid fa-phone"></i> Позвонить</a>
+        <a href="#calc" style="background: var(--teal);"><i class="fa-solid fa-calculator"></i> Расчёт</a>
+        <a href="#" class="js-max-link" target="_blank" style="background: #4B4BFF;"><i class="fa-solid fa-comment-dots"></i> MAX</a>
     </div>
 
     <script>
-        // Инициализация иконок
-        lucide.createIcons();
+        /* ==============================================================
+           НАСТРОЙКИ КОНТАКТОВ ДЛЯ ПРЯМЫХ КНОПОК МЕССЕНДЖЕРОВ
+           (Токен бота MAX хранится безопасно на сервере в файле send.php!)
+           ============================================================== */
+        const CONFIG = {
+            phone: "79093721717",
+            maxLink: "https://max.ru/", // Ваша ссылка из MAX (Профиль -> QR -> Скопировать ссылку)
+            telegramUsername: ""        // Ваш ник в Telegram БЕЗ @ (например: "doctorfrost30")
+        };
 
-        // Анимации при скролле (Intersection Observer)
-        const revealElements = document.querySelectorAll('.reveal');
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
+        document.addEventListener("DOMContentLoaded", () => {
+            const state = {
+                problem: "Не морозит камера",
+                brand: "Атлант / Бирюса",
+                district: "Кировский район",
+                price: "1 500 – 3 200 ₽"
+            };
+
+            function getTelegramBaseUrl() {
+                return CONFIG.telegramUsername
+                    ? `https://t.me/${CONFIG.telegramUsername}`
+                    : `https://t.me/+${CONFIG.phone}`;
+            }
+
+            function buildText(isCalc) {
+                if (!isCalc) {
+                    return "Здравствуйте, Ринат! Нужен ремонт холодильника в Астрахани.";
+                }
+                return `Здравствуйте, Ринат! Нужен ремонт холодильника.\n• Поломка: ${state.problem}\n• Марка: ${state.brand}\n• Район: ${state.district}\nПодскажите, когда сможете подъехать?`;
+            }
+
+            function updateMessengerLinks() {
+                const heroMsg = encodeURIComponent(buildText(false));
+                const calcMsg = encodeURIComponent(buildText(true));
+
+                document.querySelectorAll(".js-wa-link").forEach(a => {
+                    a.href = `https://wa.me/${CONFIG.phone}?text=${heroMsg}`;
+                });
+                document.querySelectorAll(".js-tg-link").forEach(a => {
+                    a.href = `${getTelegramBaseUrl()}?text=${heroMsg}`;
+                });
+                document.querySelectorAll(".js-max-link").forEach(a => {
+                    a.href = CONFIG.maxLink;
+                });
+
+                document.getElementById("calc-wa").href = `https://wa.me/${CONFIG.phone}?text=${calcMsg}`;
+                document.getElementById("calc-tg").href = `${getTelegramBaseUrl()}?text=${calcMsg}`;
+            }
+
+            // Выбор опций калькулятора
+            function bindGroup(id, key, onPick) {
+                const group = document.getElementById(id);
+                const buttons = group.querySelectorAll(".opt-btn");
+                buttons.forEach(btn => {
+                    btn.addEventListener("click", () => {
+                        buttons.forEach(b => b.classList.remove("active"));
+                        btn.classList.add("active");
+                        state[key] = btn.dataset.val;
+                        if (onPick) onPick(btn);
+                        updateMessengerLinks();
+                    });
+                });
+            }
+
+            bindGroup("group-problem", "problem", (btn) => {
+                state.price = btn.dataset.price;
+                document.getElementById("res-price").textContent = btn.dataset.price;
+                document.getElementById("res-cause").textContent = btn.dataset.cause;
+            });
+            bindGroup("group-brand", "brand");
+            bindGroup("group-district", "district");
+
+            // Маска телефона +7 (___) ___-__-__
+            const phoneInput = document.getElementById("client-phone");
+            phoneInput.addEventListener("input", (e) => {
+                let digits = e.target.value.replace(/\D/g, "");
+                if (digits.startsWith("8")) digits = "7" + digits.slice(1);
+                if (digits.length > 0 && !digits.startsWith("7")) digits = "7" + digits;
+                digits = digits.slice(0, 11);
+
+                let formatted = "";
+                if (digits.length > 0) formatted = "+7";
+                if (digits.length > 1) formatted += " (" + digits.slice(1, 4);
+                if (digits.length >= 4) formatted += ")";
+                if (digits.length > 4) formatted += " " + digits.slice(4, 7);
+                if (digits.length > 7) formatted += "-" + digits.slice(7, 9);
+                if (digits.length > 9) formatted += "-" + digits.slice(9, 11);
+
+                e.target.value = formatted;
+            });
+
+            // Отправка заявки на собственный сервер (send.php -> бот MAX)
+            const form = document.getElementById("lead-form");
+            const submitBtn = document.getElementById("submit-btn");
+            const statusBox = document.getElementById("form-status");
+
+            form.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                const rawDigits = phoneInput.value.replace(/\D/g, "");
+
+                if (rawDigits.length < 11) {
+                    statusBox.className = "form-status error";
+                    statusBox.textContent = "Введите корректный номер телефона (11 цифр), чтобы я мог перезвонить.";
+                    phoneInput.focus();
+                    return;
+                }
+
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Отправляем...';
+                statusBox.className = "form-status";
+
+                try {
+                    const response = await fetch("send.php", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            phone: phoneInput.value,
+                            problem: state.problem,
+                            brand: state.brand,
+                            district: state.district,
+                            price: state.price,
+                            website: document.getElementById("hp-field").value
+                        })
+                    });
+
+                    const data = await response.json();
+                    if (response.ok && data.ok) {
+                        statusBox.className = "form-status success";
+                        statusBox.innerHTML = '<i class="fa-solid fa-circle-check"></i> Заявка у меня! Я перезвоню вам в течение 5–10 минут.';
+                        phoneInput.value = "";
+                    } else {
+                        throw new Error(data.error || "Ошибка сервера");
+                    }
+                } catch (err) {
+                    statusBox.className = "form-status error";
+                    statusBox.innerHTML = 'Не удалось отправить через форму. Пожалуйста, позвоните напрямую: <a href="tel:+79093721717" style="color:inherit;">+7 (909) 372-17-17</a>';
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Перезвоните мне';
                 }
             });
-        }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
-        revealElements.forEach(el => revealObserver.observe(el));
 
-        // Логика Квиза-терминала
-        const quizData = { problem: '', brand: '', district: '' };
-        
-        function setupQuizStep(stepNum, key) {
-            const step = document.getElementById(`step-${stepNum}`);
-            const buttons = step.querySelectorAll('.quiz-option');
-            
-            buttons.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    // Визуал выбора
-                    buttons.forEach(b => b.classList.remove('selected', 'border-retro-gold'));
-                    btn.classList.add('selected', 'border-retro-gold');
-                    
-                    // Сохранение данных
-                    quizData[key] = btn.getAttribute('data-value');
-                    
-                    // Переход к следующему шагу
-                    setTimeout(() => {
-                        step.classList.add('hidden');
-                        if (stepNum < 3) {
-                            document.getElementById(`step-${stepNum + 1}`).classList.remove('hidden');
-                            updateProgress(stepNum + 1);
-                        } else {
-                            showResult();
-                        }
-                    }, 400);
+            // FAQ аккордеон
+            document.querySelectorAll(".faq-q").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    btn.parentElement.classList.toggle("open");
                 });
             });
-        }
 
-        function updateProgress(step) {
-            const bar = document.getElementById('quiz-progress');
-            bar.style.width = step === 1 ? '33%' : step === 2 ? '66%' : '100%';
-            
-            const indicators = document.querySelectorAll('.quiz-step-indicator');
-            indicators.forEach((ind, idx) => {
-                if (idx < step) {
-                    ind.classList.replace('bg-retro-graphite', 'bg-retro-gold');
-                    ind.classList.replace('text-retro-muted', 'text-retro-graphite');
-                }
-            });
-        }
+            // Плавное появление блоков
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
 
-        function showResult() {
-            document.getElementById('step-result').classList.remove('hidden');
-            updateProgress(3);
-            
-            document.getElementById('res-problem').textContent = quizData.problem;
-            document.getElementById('res-brand').textContent = quizData.brand;
-            document.getElementById('res-district').textContent = quizData.district;
+            document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 
-            // Формирование ссылок мессенджеров
-            const msg = `Здравствуйте, Ринат! Оставляю заявку с сайта DoctorFrost30.%0A%0A🔧 Поломка: ${encodeURIComponent(quizData.problem)}%0A❄️ Марка: ${encodeURIComponent(quizData.brand)}%0A📍 Район: ${encodeURIComponent(quizData.district)}%0A%0AСориентируйте по стоимости ремонта и времени выезда?`;
-            
-            document.getElementById('link-wa').href = `https://wa.me/79093721717?text=${msg}`;
-            document.getElementById('link-tg').href = `https://t.me/+79093721717?text=${msg}`;
-            document.getElementById('link-max').href = `https://max.ru/chat/doctorfrost30?text=${msg}`; // Замените на реальную ссылку Max если есть
-        }
-
-        // Инициализация шагов
-        setupQuizStep(1, 'problem');
-        setupQuizStep(2, 'brand');
-        setupQuizStep(3, 'district');
-
-        // Плавающая кнопка (FAB)
-        const fabBtn = document.getElementById('fab-btn');
-        const fabMenu = document.getElementById('fab-menu');
-        let fabOpen = false;
-
-        fabBtn.addEventListener('click', () => {
-            fabOpen = !fabOpen;
-            if (fabOpen) {
-                fabMenu.classList.remove('hidden');
-                setTimeout(() => {
-                    fabMenu.classList.remove('scale-95', 'opacity-0');
-                    fabMenu.classList.add('scale-100', 'opacity-100');
-                }, 10);
-                fabBtn.innerHTML = '<i data-lucide="x" class="w-7 h-7"></i>';
-            } else {
-                fabMenu.classList.remove('scale-100', 'opacity-100');
-                fabMenu.classList.add('scale-95', 'opacity-0');
-                setTimeout(() => {
-                    fabMenu.classList.add('hidden');
-                }, 300);
-                fabBtn.innerHTML = '<i data-lucide="message-square-plus" class="w-7 h-7"></i>';
-            }
-            lucide.createIcons();
+            updateMessengerLinks();
         });
     </script>
 </body>
