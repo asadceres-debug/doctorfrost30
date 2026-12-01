@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://doctorfrost30.ru/sitemap.xml
