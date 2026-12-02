@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Прайс-лист на ремонт холодильников, морозилок и сплит-систем в Астрахани | DOCTOR FROST 30</title>
+    <meta name="description" content="Честный прайс-лист частного мастера в Астрахани: ремонт холодильников от 1 100 ₽, замена резинки, заправка фреоном по весам, чистка сплит-систем в сервисном чехле от 1 800 ₽.">
+    <meta name="geo.region" content="RU-AST">
+    <meta name="geo.placename" content="Астрахань">
+    <link rel="canonical" href="https://doctorfrost30.ru/price/">
+    <link rel="icon" type="image/jpeg" href="../logo.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&family=Russo+One&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        retro: {
+                            graphite: '#111315',
+                            dark: '#1A1D20',
+                            card: '#202429',
+                            terracotta: '#C8432A',
+                            terracottaDark: '#9A2E1B',
+                            gold: '#E5A93C',
+                            teal: '#1F4B57',
+                            tealDark: '#14333C',
+                            ivory: '#FAF6EE',
+                            muted: '#B3B9BE'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Manrope', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                        impact: ['Russo One', 'sans-serif'],
+                        script: ['Caveat', 'cursive']
+                    },
+                    boxShadow: {
+                        'retro-gold': '5px 5px 0px 0px #E5A93C',
+                        'retro-red': '5px 5px 0px 0px #C8432A',
+                        'retro-teal': '5px 5px 0px 0px #1F4B57'
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+html, body {
+            background-color: #111315;
+            color: #FAF6EE;
+            overflow-x: hidden;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            font-size: 16px;
+        }
+
+        .noise-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 90;
+            opacity: 0.032;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        .marquee-outer {
+            overflow: hidden;
+            width: 100%;
+            touch-action: pan-y;
+            padding: 10px 0;
+        }
+        .marquee-wrapper {
+            overflow: hidden;
+            white-space: nowrap;
+            display: flex;
+            background: #E5A93C;
+            color: #111315;
+            padding: 10px 0;
+            border-top: 2px solid #C8432A;
+            border-bottom: 2px solid #C8432A;
+            transform: rotate(-0.8deg) scale(1.02);
+            pointer-events: none;
+        }
+        .marquee-content {
+            display: flex;
+            flex-shrink: 0;
+            animation: marquee 28s linear infinite;
+        }
+        .marquee-text {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            font-size: 1.05rem;
+            text-transform: uppercase;
+            padding: 0 1.4rem;
+            letter-spacing: 0.08em;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .btn-retro {
+            transition: transform 0.16s ease, box-shadow 0.16s ease;
+        }
+        .btn-retro:hover:not(:disabled) {
+            transform: translate(-2px, -2px);
+            box-shadow: 7px 7px 0px 0px #E5A93C;
+        }
+        .btn-retro:active:not(:disabled) {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px 0px #E5A93C;
+        }
+
+        /* Пульсация номера телефона для быстрого звонка */
+        @keyframes phonePulseGlow {
+            0%, 100% {
+                transform: scale(1);
+                text-shadow: 0 0 12px rgba(229, 169, 60, 0.35);
+            }
+            50% {
+                transform: scale(1.035);
+                text-shadow: 0 0 24px rgba(229, 169, 60, 0.85), 0 0 8px rgba(200, 67, 42, 0.45);
+            }
+        }
+        @keyframes phoneWiggle {
+            0%, 82%, 100% { transform: rotate(0deg); }
+            86% { transform: rotate(-16deg); }
+            90% { transform: rotate(14deg); }
+            94% { transform: rotate(-10deg); }
+            97% { transform: rotate(6deg); }
+        }
+        .phone-pulse {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            animation: phonePulseGlow 2.4s ease-in-out infinite;
+        }
+        .phone-pulse:hover {
+            animation-play-state: paused;
+        }
+        .phone-wiggle {
+            animation: phoneWiggle 3.2s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        .quiz-option {
+            transition: all 0.2s ease;
+        }
+        .quiz-option:hover {
+            border-color: #E5A93C;
+            background-color: #202429;
+        }
+        .quiz-option.selected {
+            background-color: #C8432A;
+            border-color: #E5A93C;
+            color: #fff;
+            box-shadow: 0 0 18px rgba(200, 67, 42, 0.45);
+        }
+
+        .nav-link.active {
+            color: #E5A93C;
+            border-bottom-color: #E5A93C;
+        }
+
+        .glow-gold {
+            text-shadow: 0 0 18px rgba(229, 169, 60, 0.35);
+        }
+
+        ::-webkit-scrollbar { width: 9px; }
+        ::-webkit-scrollbar-track { background: #111315; }
+        ::-webkit-scrollbar-thumb { background: #1F4B57; border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: #E5A93C; }
+    </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  "name": "DOCTOR FROST 30",
+  "url": "https://doctorfrost30.ru/",
+  "telephone": "+7-909-372-17-17",
+  "priceRange": "от 1100 ₽",
+  "areaServed": {
+    "@type": "City",
+    "name": "Астрахань"
+  },
+  "openingHours": "Mo-Su 07:00-23:00",
+  "description": "Частный мастер Ринат по ремонту бытовых холодильников, морозильных камер, чистке и ремонту сплит-систем и бытовых кондиционеров в Астрахани."
+}
+    </script>
+</head>
+<body class="antialiased selection:bg-retro-terracotta selection:text-white pb-20 md:pb-0">
+
+    <div class="noise-overlay" aria-hidden="true"></div>
+
+    <!-- Верхняя статус-полоса -->
+    <div class="bg-retro-tealDark border-b border-retro-gold/25 py-2 px-4 relative z-40">
+        <div class="max-w-6xl mx-auto flex items-center justify-between gap-3 text-xs sm:text-sm font-display uppercase tracking-wider">
+            <div class="flex items-center gap-2 text-retro-ivory">
+                <span class="relative flex h-2.5 w-2.5 shrink-0">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+                </span>
+                <span>На связи в Астрахани • Свободен для выезда</span>
+            </div>
+            <div class="hidden sm:flex items-center gap-2 text-retro-gold">
+                <i data-lucide="clock" class="w-4 h-4"></i>
+                <span>Ежедневно 07:00 – 23:00 без выходных</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Единая шапка и ОДИН адаптивный <nav> -->
+    <header class="sticky top-0 z-40 bg-retro-graphite/95 backdrop-blur-md border-b border-retro-ivory/10">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <a href="../" class="flex items-center gap-3 group shrink-0">
+                <div class="w-12 h-12 rounded-full border-2 border-retro-gold p-0.5 overflow-hidden bg-retro-dark shadow-[0_0_12px_rgba(229,169,60,0.25)]">
+                    <img id="hdr-logo" src="../logo.jpg" alt="DOCTOR FROST 30" class="w-full h-full object-cover rounded-full" onerror="this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%23C8432A%22/%3E%3Ctext x=%2250%22 y=%2258%22 font-size=%2228%22 fill=%22white%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-weight=%22bold%22%3EDF30%3C/text%3E%3C/svg%3E'">
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-impact text-lg sm:text-xl tracking-wider text-retro-ivory leading-none">DOCTOR FROST 30</span>
+                    <span class="font-script text-base sm:text-lg text-retro-gold leading-tight">Честный сервис • Астрахань</span>
+                </div>
+            </a>
+
+            <div class="flex items-center gap-2.5 lg:order-3">
+                <a href="tel:+79093721717" class="flex flex-col items-end group" title="Нажмите на номер для быстрого звонка">
+                    <span class="text-[10px] text-retro-muted uppercase tracking-widest font-bold hidden sm:block">Нажмите для быстрого звонка</span>
+                    <span class="phone-pulse font-impact text-base sm:text-lg text-retro-gold group-hover:text-white transition-colors">
+                        <i data-lucide="phone-call" class="w-4 h-4 text-retro-terracotta phone-wiggle"></i>
+                        <span>+7 (909) 372-17-17</span>
+                    </span>
+                </a>
+                <button type="button" id="burger-btn" aria-label="Открыть меню" aria-expanded="false" class="lg:hidden w-11 h-11 rounded-xl border border-retro-gold/50 bg-retro-dark text-retro-gold flex items-center justify-center shrink-0">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <nav id="main-nav" aria-label="Основная навигация" class="hidden lg:flex lg:order-2 w-full lg:w-auto flex-col lg:flex-row lg:items-center gap-2 lg:gap-5 pt-3 lg:pt-0 mt-2 lg:mt-0 border-t border-retro-ivory/10 lg:border-0 font-display uppercase tracking-wider text-base lg:text-sm">
+                <a href="../" class="nav-link py-2.5 px-3 lg:p-0 lg:pb-1 rounded-lg lg:rounded-none bg-retro-dark lg:bg-transparent border border-retro-ivory/10 lg:border-0 lg:border-b-2 lg:border-transparent text-retro-ivory hover:text-retro-gold">Главная</a>
+                <a href="../split/" class="nav-link py-2.5 px-3 lg:p-0 lg:pb-1 rounded-lg lg:rounded-none bg-retro-dark lg:bg-transparent border border-retro-ivory/10 lg:border-0 lg:border-b-2 lg:border-transparent text-retro-ivory hover:text-retro-gold">Сплит-системы</a>
+                <a href="../price/" class="nav-link py-2.5 px-3 lg:p-0 lg:pb-1 rounded-lg lg:rounded-none bg-retro-dark lg:bg-transparent border border-retro-ivory/10 lg:border-0 lg:border-b-2 lg:border-transparent text-retro-ivory hover:text-retro-gold active">Прайс</a>
+                <a href="../brands/" class="nav-link py-2.5 px-3 lg:p-0 lg:pb-1 rounded-lg lg:rounded-none bg-retro-dark lg:bg-transparent border border-retro-ivory/10 lg:border-0 lg:border-b-2 lg:border-transparent text-retro-ivory hover:text-retro-gold">Бренды</a>
+                <a href="../charity/" class="nav-link py-2.5 px-3 lg:p-0 lg:pb-1 rounded-lg lg:rounded-none bg-retro-dark lg:bg-transparent border border-retro-gold/30 lg:border-0 lg:border-b-2 lg:border-transparent text-retro-gold hover:text-white flex items-center gap-1.5"><i data-lucide="heart" class="w-4 h-4 text-retro-terracotta"></i> Помощь</a>
+                <a href="../reviews/" class="nav-link py-2.5 px-3 lg:p-0 lg:pb-1 rounded-lg lg:rounded-none bg-retro-dark lg:bg-transparent border border-retro-ivory/10 lg:border-0 lg:border-b-2 lg:border-transparent text-retro-ivory hover:text-retro-gold">Отзывы</a>
+                <a href="../articles/" class="nav-link py-2.5 px-3 lg:p-0 lg:pb-1 rounded-lg lg:rounded-none bg-retro-dark lg:bg-transparent border border-retro-ivory/10 lg:border-0 lg:border-b-2 lg:border-transparent text-retro-ivory hover:text-retro-gold">Статьи</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Контент страницы -->
+    <main id="app-root" class="relative z-10 min-h-[70vh]">
+
+            <section class="pt-10 pb-8 px-4">
+                <div class="max-w-5xl mx-auto space-y-5">
+                    <div class="text-sm text-retro-muted"><a href="../" class="text-retro-gold hover:underline">Главная</a> / Прайс-лист</div>
+                    <h1 class="font-impact text-3xl sm:text-5xl uppercase text-retro-ivory">Честный прайс-лист <span class="text-retro-gold">DOCTOR FROST 30</span></h1>
+                    <p class="text-base sm:text-lg text-retro-muted">Формат «Симптом → Работа → Минимальная цена» в Астрахани. Без вилок и скрытых доплат — итоговую сумму согласовываем до начала ремонта.</p>
+
+                    <div class="pt-4">
+                        <h2 class="font-impact text-2xl uppercase text-retro-gold mb-4 flex items-center gap-2"><i data-lucide="snowflake" class="w-6 h-6"></i> Ремонт холодильников и морозильных камер</h2>
+                        <div class="bg-retro-dark border border-retro-ivory/15 rounded-2xl overflow-hidden">
+                            <table class="w-full text-left">
+                                <thead class="bg-retro-tealDark text-retro-gold font-display uppercase text-xs sm:text-sm tracking-wider">
+                                    <tr><th class="py-3.5 px-4">Симптом и вид работы</th><th class="py-3.5 px-4 text-right">Цена</th></tr>
+                                </thead>
+                                <tbody>
+                <tr class="border-b border-retro-ivory/10 hover:bg-retro-card/60 transition-colors">
+                    <td class="py-4 px-4 text-sm sm:text-base text-retro-ivory">Выезд по Астрахани и диагностика при проведении ремонта<div class="text-xs text-retro-gold mt-1 font-semibold">Полная приборная диагностика на дому</div></td>
+                    <td class="py-4 px-4 text-right whitespace-nowrap">
+                        <div class="font-impact text-lg sm:text-xl text-retro-terracotta">0 ₽</div>
+                        <button type="button" data-open-modal="Запрос цены: Полная приборная диагностика на дому" data-brand="Холодильник / морозильник: Полная приборная диагностика на дому" data-price="0 ₽" class="text-xs text-retro-gold hover:underline mt-1">Уточнить →</button>
+                    </td>
+                </tr>
+                <tr class="border-b border-retro-ivory/10 hover:bg-retro-card/60 transition-colors">
+                    <td class="py-4 px-4 text-sm sm:text-base text-retro-ivory">Диагностика при отказе от ремонта или неремонтопригодности<div class="text-xs text-retro-gold mt-1 font-semibold">Выявление точной причины неисправности</div></td>
+                    <td class="py-4 px-4 text-right whitespace-nowrap">
+                        <div class="font-impact text-lg sm:text-xl text-retro-terracotta">от 500 ₽</div>
+                        <button type="button" data-open-modal="Запрос цены: Выявление точной причины неисправности" data-brand="Холодильник / морозильник: Выявление точной причины неисправности" data-price="от 500 ₽" class="text-xs text-retro-gold hover:underline mt-1">Уточнить →</button>
+                    </td>
+                </tr>
+                <tr class="border-b border-retro-ivory/10 hover:bg-retro-card/60 transition-colors">
+                    <td class="py-4 px-4 text-sm sm:text-base text-retro-ivory">Вода под ящиками для овощей или под холодильником<div class="text-xs text-retro-gold mt-1 font-semibold">Прочистка дренажной системы слива</div></td>
+                    <td class="py-4 px-4 text-right whitespace-nowrap">
+                        <div class="font-impact text-lg sm:text-xl text-retro-terracotta">от 1 100 ₽</div>
+                        <button type="button" data-open-modal="Запрос цены: Прочистка дренажной системы слива" data-brand="Холодильник / морозильник: Прочистка дренажной системы слива" data-price="от 1 100 ₽" class="text-xs text-retro-gold hover:underline mt-1">Уточнить →</button>
+                    </td>
+                </tr>
+                <tr class="border-b border-retro-ivory/10 hover:bg-retro-card/60 transition-colors">
+                    <td class="py-4 px-4 text-sm sm:text-base text-retro-ivory">Не включается (свет горит) или сильно перемораживает продукты<div class="text-xs text-retro-gold mt-1 font-semibold">Замена термостата / датчика температуры</div></td>
+                    <td class="py-4 px-4 text-right whitespace-nowrap">
+                        <div class="font-impact text-lg sm:text-xl text-retro-terracotta">от 1 100 ₽</div>
+                        <button type="button" data-open-modal="Запрос цены: Замена термостата / датчика температуры" data-brand="Холодильник / морозильник: Замена термостата / датчика температуры" data-price="от 1 100 ₽" class="text-xs text-retro-gold hover:underline mt-1">Уточнить →</button>
+                    </td>
+                </tr>
+                <tr class="border-b border-retro-ivory/10 hover:bg-retro-card/60 transition-colors">
+                    <td class="py-4 px-4 text-sm sm:text-base text-retro-ivory">Щёлкает реле, компрессор запускается на 5 секунд и глохнет<div class="text-xs text-retro-gold mt-1 font-semibold">Замена пускозащитного реле компрессора</div></td>
+                    <td class="py-4 px-4 text-right whitespace-nowrap">
+                        <div class="font-impact text-lg sm:text-xl text-retro-terracotta">от 1 200 ₽</div>
+                        <button type="button" data-open-modal="Запрос цены: Замена пускозащитного реле компрессора" data-brand="Холодильник / морозильник: Замена пускозащитного реле компрессора" data-price="от 1 200 ₽" class="text-xs text-retro-gold hover:underline mt-1">Уточнить →</button>
+                    </td>
+                </tr>
+                <tr class="border-b border-retro-ivory/10 hover:bg-retro-card/60 transition-colors">
+                    <td class="py-4 px-4 text-sm sm:text-base text-retro-ivory">Свет в камере не гаснет или не включается, пищит дверь<div class="text-xs text-retro-gold mt-1 font-semibold">Замена геркона / выключателя освещения</div></td>
+                    <td class="py-4 px-4 text-right whitespace-nowrap">
+                        <div class="font-impact text-lg sm:text-xl text-retro-terracotta">от 1 200 ₽</div>
+                        <button type="button" data-open-modal="Запрос цены: Замена геркона / выключателя освещения" data-brand="Холодильник / морозильник: Замена геркона / выключателя освещения" data-price="от 1 200 ₽" class="text-xs text-retro-gold hover:underline mt-1">Уточнить →</button>
+                    </td>
+                </tr>
+                <tr class="border-b border-retro-ivory/10 hover:bg-retro-card/60 transition-colors">
+                    <td class="py-4 px-4 text-sm sm:text-base text-retro-ivory">Морозилка работает, а верхняя камера тёплая; намерзает шуба<div class="text-xs text-retro-gold mt-1 font-semibold">Ремонт системы No Frost (ТЭН, датчик, предохранитель, таймер)</div></td>
+                    <td class="py-4 px-4 text-right whitespace-nowrap">
+                        <div class="font-impact text-lg sm:text-xl text-retro-terracotta">от 1 400 ₽</div>
+                        <button type="button" data-open-modal="Запрос цены: Ремонт системы No Frost (ТЭН, датчик, предохранитель, таймер)" data-brand="Холодильник / морозильник: Ремонт системы No Frost (ТЭН, датчик, предохранитель, таймер)" data-price="от 1 400 ₽" class="text-xs text-retro-gold hover:underline mt-1">Уточнить →</button>
+                    </td>
+                </tr>
+                <tr class="border-b border-retro-ivory/10 hover:bg-retro-card/60 transition-colors">
+                    <td class="py-4 px-4 text-sm sm:text-base text-retro-ivory">Мотор работает без остановки, нет холода — утечка фреона<div class="text-xs text-retro-gold mt-1 font-semibold">Заправка холодильника фреоном R600a / R134a по весам с вакуумом</div></td>
+                    <td class="py-4 px-4 text-right whitespace-nowrap">
+                        <div class="font-impact text-lg sm:text-xl text-retro-terracotta">от 1 500 ₽</div>
+                        <button type="button" data-open-modal="Запрос цены: Заправка холодильника фреоном R600a / R134a по весам с вакуумом" data-brand="Холодильник / морозильник: Заправка холодильника фреоном R600a / R134a по весам с вакуумом" data-price="от 1 500 ₽" class="text-xs text-retro-gold hover:underline mt-1">Уточнить →</button>
+                    </td>
+                </tr>
+                <tr class="border-b border-retro-ivory/10 hover:bg-retro-card/60 transition-colors">
+                    <td class="py-4 px-4 text-sm sm:text-base text-retro-ivory">Не морозит морозильная камера или морозильный ларь<div class="text-xs text-retro-gold mt-1 font-semibold">Ремонт морозильных камер и морозильников на дому</div></td>
+                    <td class="py-4 px-4 text-right whitespace-nowrap">
+                        <div class="font-impact text-lg sm:text-xl text-retro-terracotta">от 1 500 ₽</div>
+                        <button type="button" data-open-modal="Запрос цены: Ремонт морозильных камер и морозильников на дому" data-brand="Холодильник / морозильник: Ремонт морозильных камер и морозильников на дому" data-price="от 1 500 ₽" class="text-xs text-retro-gold hover:underline mt-1">Уточнить →</button>
+                    </td>
+                </tr>
+                <tr class="border-b border-retro-ivory/10 hover:bg-retro-card/60 transition-colors">
+                    <td class="py-4 px-4 text-sm sm:text-base text-retro-ivory">Нужно открыть дверь в другую сторону на кухне<div class="text-xs text-retro-gold mt-1 font-semibold">Перенавеска дверей холодильника</div></td>
+                    <td class="py-4 px-4 text-right whitespace-nowrap">
+                        <div class="font-impact text-lg sm:text-xl text-retro-terracotta">от 1 500 ₽</div>
+                        <button type="button" data-open-modal="Запрос цены: Перенавеска дверей холодильника" data-brand="Холодильник / морозильник: Перенавеска дверей холодильника" data-price="от 1 500 ₽" class="text-xs text-retro-gold hover:underline mt-1">Уточнить →</button>
+                    </td>
+                </tr>
+                <tr class="border-b border-retro-ivory/10 hover:bg-retro-card/60 transition-colors">
+                    <td class="py-4 px-4 text-sm sm:text-base text-retro-ivory">Избыточный холод в морозилке, тёплая холодильная камера<div class="text-xs text-retro-gold mt-1 font-semibold">Устранение засора капиллярной трубки + замена фильтра</div></td>
+                    <td class="py-4 px-4 text-right whitespace-nowrap">
+                        <div class="font-impact text-lg sm:text-xl text-retro-terracotta">от 1 600 ₽</div>
+                        <button type="button" data-open-modal="Запрос цены: Устранение засора капиллярной трубки + замена фильтра" data-brand="Холодильник / морозильник: Устранение засора капиллярной трубки + замена фильтра" data-price="от 1 600 ₽" class="text-xs text-retro-gold hover:underline mt-1">Уточнить →</button>
+                    </td>
+                </tr>
+                <tr class="border-b border-retro-ivory/10 hover:bg-retro-card/60 transition-colors">
+                    <td class="py-4 px-4 text-sm sm:text-base text-retro-ivory">Порвана или не прилегает магнитная резинка двери<div class="text-xs text-retro-gold mt-1 font-semibold">Замена уплотнительной резинки холодильника / морозилки</div></td>
+                    <td class="py-4 px-4 text-right whitespace-nowrap">
+                        <div class="font-impact text-lg sm:text-xl text-retro-terracotta">от 1 800 ₽</div>
+                        <button type="button" data-open-modal="Запрос цены: Замена уплотнительной резинки холодильника / морозилки" data-brand="Холодильник / морозильник: Замена уплотнительной резинки холодильника / морозилки" data-price="от 1 800 ₽" class="text-xs text-retro-gold hover:underline mt-1">Уточнить →</button>
+                    </td>
+                </tr>
+                <tr class="border-b border-retro-ivory/10 hover:bg-retro-card/60 transition-colors">
+                    <td class="py-4 px-4 text-sm sm:text-base text-retro-ivory">Погас дисплей на дверце, не реагируют кнопки<div class="text-xs text-retro-gold mt-1 font-semibold">Ремонт проводов в дверце и восстановление шлейфа</div></td>
+                    <td class="py-4 px-4 text-right whitespace-nowrap">
+                        <div class="font-impact text-lg sm:text-xl text-retro-terracotta">от 1 800 ₽</div>
+                        <button type="button" data-open-modal="Запрос цены: Ремонт проводов в дверце и восстановление шлейфа" data-brand="Холодильник / морозильник: Ремонт проводов в дверце и восстановление шлейфа" data-price="от 1 800 ₽" class="text-xs text-retro-gold hover:underline mt-1">Уточнить →</button>
+                    </td>
+                </tr>
+                <tr class="border-b border-retro-ivory/10 hover:bg-retro-card/60 transition-colors">
+                    <td class="py-4 px-4 text-sm sm:text-base text-retro-ivory">Ошибки на дисплее, сбой после скачка напряжения<div class="text-xs text-retro-gold mt-1 font-semibold">Ремонт электронного модуля и платы управления</div></td>
+                    <td class="py-4 px-4 text-right whitespace-nowrap">
+                        <div class="font-impact text-lg sm:text-xl text-retro-terracotta">от 2 200 ₽</div>
+                        <button type="button" data-open-modal="Запрос цены: Ремонт электронного модуля и платы управления" data-brand="Холодильник / морозильник: Ремонт электронного модуля и платы управления" data-price="от 2 200 ₽" class="text-xs text-retro-gold hover:underline mt-1">Уточнить →</button>
+                    </td>
+                </tr>
+                <tr class="border-b border-retro-ivory/10 hover:bg-retro-card/60 transition-colors">
+                    <td class="py-4 px-4 text-sm sm:text-base text-retro-ivory">Ржавчина по контуру двери, глыба льда на задней стенке<div class="text-xs text-retro-gold mt-1 font-semibold">Устранение утечки в контуре / восстановление герметичности</div></td>
+                    <td class="py-4 px-4 text-right whitespace-nowrap">
+                        <div class="font-impact text-lg sm:text-xl text-retro-terracotta">от 2 500 ₽</div>
+                        <button type="button" data-open-modal="Запрос цены: Устранение утечки в контуре / восстановление герметичности" data-brand="Холодильник / морозильник: Устранение утечки в контуре / восстановление герметичности" data-price="от 2 500 ₽" class="text-xs text-retro-gold hover:underline mt-1">Уточнить →</button>
+                    </td>
+                </tr>
+                <tr class="border-b border-retro-ivory/10 hover:bg-retro-card/60 transition-colors">
+                    <td class="py-4 px-4 text-sm sm:text-base text-retro-ivory">Компрессор не качает, клин мотора или межвитковое замыкание<div class="text-xs text-retro-gold mt-1 font-semibold">Замена компрессора холодильника (в т.ч. инверторного) под ключ</div></td>
+                    <td class="py-4 px-4 text-right whitespace-nowrap">
+                        <div class="font-impact text-lg sm:text-xl text-retro-terracotta">от 3 200 ₽</div>
+                        <button type="button" data-open-modal="Запрос цены: Замена компрессора холодильника (в т.ч. инверторного) под ключ" data-brand="Холодильник / морозильник: Замена компрессора холодильника (в т.ч. инверторного) под ключ" data-price="от 3 200 ₽" class="text-xs text-retro-gold hover:underline mt-1">Уточнить →</button>
+                    </td>
+                </tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="pt-6">
+                        <h2 class="font-impact text-2xl uppercase text-retro-gold mb-4 flex items-center gap-2"><i data-lucide="wind" class="w-6 h-6"></i> Чистка, заправка и ремонт сплит-систем</h2>
+                        <div class="bg-retro-dark border border-retro-ivory/15 rounded-2xl overflow-hidden">
+                            <table class="w-full text-left">
+                                <thead class="bg-retro-tealDark text-retro-gold font-display uppercase text-xs sm:text-sm tracking-wider">
+                                    <tr><th class="py-3.5 px-4">Симптом и вид работы</th><th class="py-3.5 px-4 text-right">Цена</th></tr>
+                                </thead>
+                                <tbody>
+                <tr class="border-b border-retro-ivory/10 hover:bg-retro-card/60 transition-colors">
+                    <td class="py-4 px-4 text-sm sm:text-base text-retro-ivory">Выезд и диагностика сплит-системы при проведении работ<div class="text-xs text-retro-gold mt-1 font-semibold">Замер давлений, температур и пусковых токов</div></td>
+                    <td class="py-4 px-4 text-right whitespace-nowrap">
+                        <div class="font-impact text-lg sm:text-xl text-retro-terracotta">0 ₽</div>
+                        <button type="button" data-open-modal="Запрос цены: Замер давлений, температур и пусковых токов" data-brand="Сплит-система: Замер давлений, температур и пусковых токов" data-price="0 ₽" class="text-xs text-retro-gold hover:underline mt-1">Уточнить →</button>
+                    </td>
+                </tr>
+                <tr class="border-b border-retro-ivory/10 hover:bg-retro-card/60 transition-colors">
+                    <td class="py-4 px-4 text-sm sm:text-base text-retro-ivory">Течёт вода по стене из внутреннего блока («течёт сплит»)<div class="text-xs text-retro-gold mt-1 font-semibold">Прочистка дренажной трубки, поддона и устранение течи</div></td>
+                    <td class="py-4 px-4 text-right whitespace-nowrap">
+                        <div class="font-impact text-lg sm:text-xl text-retro-terracotta">от 1 200 ₽</div>
+                        <button type="button" data-open-modal="Запрос цены: Прочистка дренажной трубки, поддона и устранение течи" data-brand="Сплит-система: Прочистка дренажной трубки, поддона и устранение течи" data-price="от 1 200 ₽" class="text-xs text-retro-gold hover:underline mt-1">Уточнить →</button>
+                    </td>
+                </tr>
+                <tr class="border-b border-retro-ivory/10 hover:bg-retro-card/60 transition-colors">
+                    <td class="py-4 px-4 text-sm sm:text-base text-retro-ivory">Наружный блок гудит, вентилятор крутится, но дует тёплым<div class="text-xs text-retro-gold mt-1 font-semibold">Замена пускового конденсатора компрессора</div></td>
+                    <td class="py-4 px-4 text-right whitespace-nowrap">
+                        <div class="font-impact text-lg sm:text-xl text-retro-terracotta">от 1 500 ₽</div>
+                        <button type="button" data-open-modal="Запрос цены: Замена пускового конденсатора компрессора" data-brand="Сплит-система: Замена пускового конденсатора компрессора" data-price="от 1 500 ₽" class="text-xs text-retro-gold hover:underline mt-1">Уточнить →</button>
+                    </td>
+                </tr>
+                <tr class="border-b border-retro-ivory/10 hover:bg-retro-card/60 transition-colors">
+                    <td class="py-4 px-4 text-sm sm:text-base text-retro-ivory">Не включается сплит, не переключается на обогрев / на тепло<div class="text-xs text-retro-gold mt-1 font-semibold">Диагностика и ремонт внутреннего блока, датчиков или 4-ходового клапана</div></td>
+                    <td class="py-4 px-4 text-right whitespace-nowrap">
+                        <div class="font-impact text-lg sm:text-xl text-retro-terracotta">от 1 500 ₽</div>
+                        <button type="button" data-open-modal="Запрос цены: Диагностика и ремонт внутреннего блока, датчиков или 4-ходового клапана" data-brand="Сплит-система: Диагностика и ремонт внутреннего блока, датчиков или 4-ходового клапана" data-price="от 1 500 ₽" class="text-xs text-retro-gold hover:underline mt-1">Уточнить →</button>
+                    </td>
+                </tr>
+                <tr class="border-b border-retro-ivory/10 hover:bg-retro-card/60 transition-colors">
+                    <td class="py-4 px-4 text-sm sm:text-base text-retro-ivory">Ошибки на дисплее (E1–E8, P4, EC, H6), не реагирует на пульт<div class="text-xs text-retro-gold mt-1 font-semibold">Ремонт платы управления внутреннего блока или замена датчиков</div></td>
+                    <td class="py-4 px-4 text-right whitespace-nowrap">
+                        <div class="font-impact text-lg sm:text-xl text-retro-terracotta">от 1 600 ₽</div>
+                        <button type="button" data-open-modal="Запрос цены: Ремонт платы управления внутреннего блока или замена датчиков" data-brand="Сплит-система: Ремонт платы управления внутреннего блока или замена датчиков" data-price="от 1 600 ₽" class="text-xs text-retro-gold hover:underline mt-1">Уточнить →</button>
+                    </td>
+                </tr>
+                <tr class="border-b border-retro-ivory/10 hover:bg-retro-card/60 transition-colors">
+                    <td class="py-4 px-4 text-sm sm:text-base text-retro-ivory">Запах сырости, пыль на барабане, слабый поток воздуха<div class="text-xs text-retro-gold mt-1 font-semibold">Чистка и мойка спецмойкой для сплит-систем с применением сервисного чехла (обои сухие) + дезинфекция</div></td>
+                    <td class="py-4 px-4 text-right whitespace-nowrap">
+                        <div class="font-impact text-lg sm:text-xl text-retro-terracotta">от 1 800 ₽</div>
+                        <button type="button" data-open-modal="Запрос цены: Чистка и мойка спецмойкой для сплит-систем с применением сервисного чехла (обои сухие) + дезинфекция" data-brand="Сплит-система: Чистка и мойка спецмойкой для сплит-систем с применением сервисного чехла (обои сухие) + дезинфекция" data-price="от 1 800 ₽" class="text-xs text-retro-gold hover:underline mt-1">Уточнить →</button>
+                    </td>
+                </tr>
+                <tr class="border-b border-retro-ivory/10 hover:bg-retro-card/60 transition-colors">
+                    <td class="py-4 px-4 text-sm sm:text-base text-retro-ivory">Обмерзают краны наружного блока, утечка фреона по трассе<div class="text-xs text-retro-gold mt-1 font-semibold">Ремонт трассы, перевальцовка соединений и устранение утечки</div></td>
+                    <td class="py-4 px-4 text-right whitespace-nowrap">
+                        <div class="font-impact text-lg sm:text-xl text-retro-terracotta">от 1 800 ₽</div>
+                        <button type="button" data-open-modal="Запрос цены: Ремонт трассы, перевальцовка соединений и устранение утечки" data-brand="Сплит-система: Ремонт трассы, перевальцовка соединений и устранение утечки" data-price="от 1 800 ₽" class="text-xs text-retro-gold hover:underline mt-1">Уточнить →</button>
+                    </td>
+                </tr>
+                <tr class="border-b border-retro-ivory/10 hover:bg-retro-card/60 transition-colors">
+                    <td class="py-4 px-4 text-sm sm:text-base text-retro-ivory">Дует тёплым воздухом, не хватает хладагента<div class="text-xs text-retro-gold mt-1 font-semibold">Заправка сплит-системы и бытового кондиционера фреоном R410A / R32 / R22 по весам</div></td>
+                    <td class="py-4 px-4 text-right whitespace-nowrap">
+                        <div class="font-impact text-lg sm:text-xl text-retro-terracotta">от 2 000 ₽</div>
+                        <button type="button" data-open-modal="Запрос цены: Заправка сплит-системы и бытового кондиционера фреоном R410A / R32 / R22 по весам" data-brand="Сплит-система: Заправка сплит-системы и бытового кондиционера фреоном R410A / R32 / R22 по весам" data-price="от 2 000 ₽" class="text-xs text-retro-gold hover:underline mt-1">Уточнить →</button>
+                    </td>
+                </tr>
+                <tr class="border-b border-retro-ivory/10 hover:bg-retro-card/60 transition-colors">
+                    <td class="py-4 px-4 text-sm sm:text-base text-retro-ivory">Полная подготовка бытового кондиционера к сезону<div class="text-xs text-retro-gold mt-1 font-semibold">Комплексное техобслуживание: чистка внутреннего блока в сервисном чехле + наружный блок + проверка давления</div></td>
+                    <td class="py-4 px-4 text-right whitespace-nowrap">
+                        <div class="font-impact text-lg sm:text-xl text-retro-terracotta">от 2 500 ₽</div>
+                        <button type="button" data-open-modal="Запрос цены: Комплексное техобслуживание: чистка внутреннего блока в сервисном чехле + наружный блок + проверка давления" data-brand="Сплит-система: Комплексное техобслуживание: чистка внутреннего блока в сервисном чехле + наружный блок + проверка давления" data-price="от 2 500 ₽" class="text-xs text-retro-gold hover:underline mt-1">Уточнить →</button>
+                    </td>
+                </tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-retro-dark border border-retro-gold/30 text-xs sm:text-sm text-retro-muted leading-relaxed">
+                        <strong class="text-retro-gold">Важно:</strong> Указаны минимальные цены за работу без стоимости деталей. Итоговую стоимость я называю после диагностики до начала работ — в процессе ремонта она не меняется. Информация не является публичной офертой. Скидка <strong>15%</strong> на повторное обращение или обслуживание сплит-системы.
+                    </div>
+                </div>
+            </section>
+            
+            <section class="py-12 sm:py-16 px-4">
+                <div class="max-w-4xl mx-auto bg-retro-dark border-2 border-retro-gold rounded-3xl p-6 sm:p-10 text-center shadow-retro-red">
+                    <span class="inline-block px-3.5 py-1 rounded bg-retro-terracotta text-white font-display uppercase text-xs sm:text-sm tracking-widest mb-3">Точный ориентир по телефону</span>
+                    <h2 class="font-impact text-2xl sm:text-4xl text-retro-gold uppercase leading-tight mb-3">Узнайте стоимость ремонта вашей модели за 5 минут</h2>
+                    <p class="text-base sm:text-lg text-retro-muted max-w-2xl mx-auto mb-6">Оставьте номер — перезвоню, задам пару вопросов по симптомам и сразу назову честную цену.</p>
+                    <form class="js-hook-form max-w-xl mx-auto flex flex-col sm:flex-row gap-3" data-source="Крючок со страницы Прайс-лист" data-brand="Уточнение цены по прайсу" data-price="Консультация 0 ₽">
+                        <input type="text" name="website" class="hidden" tabindex="-1" autocomplete="off">
+                        <input type="tel" required autocomplete="tel" placeholder="+7 (___) ___-__-__" class="flex-1 px-4 py-4 rounded-xl bg-retro-ivory text-retro-graphite font-bold text-lg border-2 border-retro-gold focus:outline-none focus:border-retro-terracotta">
+                        <button type="submit" class="btn-retro px-7 py-4 rounded-xl bg-retro-terracotta text-white font-display uppercase font-bold tracking-wider text-base shadow-retro-gold flex items-center justify-center gap-2 shrink-0">
+                            <i data-lucide="send" class="w-5 h-5"></i> Узнать цену
+                        </button>
+                    </form>
+                    <p class="text-xs text-retro-muted mt-3">Отправляя номер, вы соглашаетесь на его обработку для обратного звонка и консультации (152-ФЗ).</p>
+                    <div class="js-hook-status hidden mt-4 p-3.5 rounded-xl text-sm font-bold max-w-xl mx-auto"></div>
+                    <div class="mt-5 pt-4 border-t border-retro-ivory/10">
+                        <div class="text-xs uppercase tracking-widest text-retro-muted mb-1 font-bold">Нажмите на номер для быстрого звонка</div>
+                        <a href="tel:+79093721717" class="phone-pulse font-impact text-xl sm:text-2xl text-retro-gold hover:text-white">
+                            <i data-lucide="phone-call" class="w-5 h-5 text-retro-terracotta phone-wiggle"></i> +7 (909) 372-17-17
+                        </a>
+                    </div>
+                </div>
+            </section>
+    </main>
+
+    <!-- Подвал -->
+    <footer class="bg-[#0B0D0E] border-t-4 border-retro-gold py-12 px-4 text-center relative z-20">
+        <div class="max-w-5xl mx-auto space-y-6">
+            <div>
+                <div class="font-impact text-2xl sm:text-3xl text-retro-ivory uppercase tracking-wider">DOCTOR FROST 30</div>
+                <div class="font-script text-2xl text-retro-gold">Честный сервис холода • г. Астрахань</div>
+            </div>
+
+            <div class="py-1">
+                <div class="text-xs uppercase tracking-widest text-retro-muted mb-2 font-bold">Нажмите на номер для быстрого звонка</div>
+                <a href="tel:+79093721717" class="phone-pulse font-impact text-2xl sm:text-4xl text-retro-gold hover:text-white transition-colors">
+                    <i data-lucide="phone-call" class="w-6 h-6 sm:w-8 sm:h-8 text-retro-terracotta phone-wiggle"></i>
+                    <span>+7 (909) 372-17-17</span>
+                </a>
+                <p class="text-sm text-retro-muted mt-2">Астрахань и пригород • Ежедневно 07:00 – 23:00 без выходных</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-display uppercase tracking-wider text-retro-muted pt-2">
+                <a href="../" class="hover:text-retro-gold">Главная</a>
+                <a href="../split/" class="hover:text-retro-gold">Сплит-системы</a>
+                <a href="../price/" class="hover:text-retro-gold">Прайс</a>
+                <a href="../brands/" class="hover:text-retro-gold">Бренды</a>
+                <a href="../charity/" class="hover:text-retro-gold">Благотворительность</a>
+                <a href="../reviews/" class="hover:text-retro-gold">Отзывы</a>
+                <a href="../articles/" class="hover:text-retro-gold">Статьи</a>
+            </div>
+
+            <div class="border-t border-retro-ivory/10 pt-5 text-xs sm:text-sm text-retro-muted/80 leading-relaxed">
+                Плательщик налога на профессиональный доход (самозанятый)<br>
+                Иртуганов Ринат Назифович • ИНН 301610648794 • doctorfrost30.ru
+            </div>
+        </div>
+    </footer>
+
+    <!-- Нижняя фиксированная панель на смартфонах -->
+    <div class="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-retro-graphite/95 backdrop-blur-md border-t-2 border-retro-gold p-2.5 grid grid-cols-2 gap-2.5">
+        <a href="tel:+79093721717" class="flex items-center justify-center gap-2 py-3.5 rounded-xl bg-retro-terracotta text-white font-display uppercase tracking-wider text-base font-bold shadow-md">
+            <i data-lucide="phone-call" class="w-5 h-5 phone-wiggle"></i> Позвонить
+        </a>
+        <a href="../#calculator" data-scroll="calculator" class="flex items-center justify-center gap-2 py-3.5 rounded-xl bg-retro-gold text-retro-graphite font-display uppercase tracking-wider text-base font-bold shadow-md">
+            <i data-lucide="sliders-horizontal" class="w-5 h-5"></i> Узнать цену
+        </a>
+    </div>
+
+    <!-- Плавающая кнопка быстрого звонка на ПК -->
+    <button type="button" id="pc-callback-fab" class="hidden md:flex fixed bottom-6 right-6 z-40 items-center gap-2.5 px-5 py-3.5 rounded-full bg-retro-gold text-retro-graphite font-display uppercase font-bold tracking-wider text-sm shadow-[0_0_24px_rgba(229,169,60,0.45)] hover:scale-105 transition-transform">
+        <i data-lucide="message-square-plus" class="w-5 h-5"></i>
+        Перезвоните мне
+    </button>
+
+    <!-- Модалка быстрой заявки (отправляется в MAX) -->
+    <div id="quick-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-retro-dark border-2 border-retro-gold rounded-2xl max-w-md w-full p-6 sm:p-7 relative shadow-retro-red">
+            <button type="button" id="quick-modal-close" aria-label="Закрыть" class="absolute top-4 right-4 w-9 h-9 rounded-lg bg-retro-graphite text-retro-muted hover:text-white flex items-center justify-center">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div class="inline-block px-3 py-1 rounded bg-retro-terracotta text-white font-display uppercase text-xs tracking-wider mb-3">Прямая заявка в MAX</div>
+            <h3 id="qm-title" class="font-impact text-2xl text-retro-ivory uppercase mb-2">Бесплатная консультация</h3>
+            <p id="qm-desc" class="text-sm text-retro-muted mb-5">Оставьте номер — я лично перезвоню за 5–10 минут, назову честный ориентир цены и подскажу время выезда.</p>
+            <form id="quick-modal-form" class="space-y-3">
+                <input type="text" name="website" class="hidden" tabindex="-1" autocomplete="off">
+                <input type="hidden" id="qm-source" value="Быстрая заявка">
+                <input type="hidden" id="qm-brand" value="Уточнить по телефону">
+                <input type="hidden" id="qm-price" value="Консультация 0 ₽">
+                <input type="tel" required autocomplete="tel" placeholder="+7 (___) ___-__-__" class="w-full px-4 py-3.5 rounded-xl bg-retro-ivory text-retro-graphite font-bold text-lg border-2 border-retro-gold focus:outline-none focus:border-retro-terracotta">
+                <button type="submit" class="btn-retro w-full py-3.5 rounded-xl bg-retro-terracotta text-white font-display uppercase font-bold tracking-wider text-base shadow-retro-gold flex items-center justify-center gap-2">
+                    <i data-lucide="send" class="w-5 h-5"></i> Жду звонка
+                </button>
+                <p class="text-[11px] text-retro-muted leading-snug text-center">Отправляя номер, вы соглашаетесь на его обработку для обратного звонка и консультации (152-ФЗ).</p>
+                <div id="qm-status" class="hidden p-3 rounded-xl text-sm font-bold text-center"></div>
+            </form>
+            <div class="mt-4 pt-4 border-t border-retro-ivory/10 text-center">
+                <a href="tel:+79093721717" class="phone-pulse text-retro-gold font-impact text-lg">
+                    <i data-lucide="phone-call" class="w-4 h-4 text-retro-terracotta"></i> +7 (909) 372-17-17
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/app.js"></script>
+</body>
+</html>
